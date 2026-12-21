@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>釧路 ランチ＆ディナーマップ</title>
+<meta name="claude:search" content="釧路駅前から末広・栄町、車で10分圏までの飲食店87軒（居酒屋42軒を含む）を、ランチ・ディナー・ジャンル・エリア・いま営業中・飲み放題ありで絞り込める地図付きガイド。店ごとに営業時間、定休日、予算、宴会・コース、住所、電話、情報の出典を確認でき、日本語と韓国語を切り替えられる。紺・青・緑のカードリストと概略マップで構成。グルメマップ、レストランガイド、店舗一覧。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--navy:#00153D;--blue:#009CDE;--green:#3F9C35;--blue-d:#0074A8;--green-d:#2E7A27;--bg:light-dark(#ffffff,#06112b);--panel:light-dark(#F1F2F2,#0d1c40);--ink:light-dark(#1c2025,#e9edf3);--muted:light-dark(#5b5e62,#a9b2c1);--line:light-dark(#CCCFCF,#25365d);--land:light-dark(#ecefef,#0a1838);--river:light-dark(#8fd3ef,#1a5a84);--street:light-dark(#ffffff,#24365f);--zone:light-dark(#009cde16,#009cde2e);--sea:light-dark(#00153D,#020a1f);--chip-on:light-dark(#00153D,#009CDE);--navy2:light-dark(#00153D,#2b4f9c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans JP","Noto Sans KR",Arial,sans-serif;overflow-x:clip}
+html[lang=ko] body{font-family:"Noto Sans KR","Noto Sans JP",Arial,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:20px}
+.scroll{overflow-x:auto;scrollbar-width:thin}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{position:relative;z-index:1;padding-block:26px 24px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 24px;align-items:start}
+.kicker{margin:0 0 8px;font-size:13px;color:#bfe3f6;font-weight:500}
+.hero h1{margin:0;font-size:clamp(30px,5.2vw,46px);line-height:1.08;font-weight:800;letter-spacing:.01em;word-break:keep-all;overflow-wrap:anywhere}
+.lead{margin:12px 0 0;color:#d7dfeb;max-width:60ch}
+.stats{display:flex;flex-wrap:wrap;gap:8px 26px;margin:18px 0 0;padding:0;list-style:none}
+.stats b{display:block;font-size:28px;line-height:1.1;font-weight:800}
+.stats span{font-size:13px;color:#b9c5d8}
+.lang{display:inline-flex;border:1px solid #ffffff59;border-radius:999px;padding:3px;background:#ffffff10}
+.lang button{background:none;border:0;color:#fff;min-height:40px;padding:0 16px;border-radius:999px;font-size:14px}
+.lang button[aria-pressed=true]{background:#fff;color:var(--navy);font-weight:700}
+.mosaic{position:absolute;right:0;bottom:0;display:grid;grid-template-columns:repeat(9,16px);grid-auto-rows:16px;gap:5px;padding:0 18px 14px 0;opacity:.95;pointer-events:none}
+.mosaic i{display:block}
+@media(max-width:640px){.hero .wrap{grid-template-columns:minmax(0,1fr);padding-block:16px 18px}.lang{position:absolute;top:12px;right:14px}.lang button{min-height:38px;padding:0 12px;font-size:13px}.kicker{padding-right:150px;min-height:38px}.hero h1{font-size:28px}.lead{font-size:14px;margin-top:8px}.stats,.mosaic{display:none}.notice{font-size:13px}}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <p class="kicker" data-t="kicker">満喫しよ！釧路！</p>
+      <h1 data-t="title">釧路 ランチ＆ディナーマップ</h1>
+      <p class="lead" data-t="lead">釧路の昼と夜を満喫できるお店リストを用意しました！</p>
+      <ul class="stats" aria-label="summary">
+        <li><b id="stShops">87</b><span data-t="stShops">軒</span></li>
+        <li><b id="stLunch"></b><span data-t="stLunch">ランチ可</span></li>
+        <li><b id="stDinner"></b><span data-t="stDinner">ディナー可</span></li>
+        <li><b id="stLate"></b><span data-t="stLate">深夜0時以降も営業</span></li>
+      </ul>
+    </div>
+    <div class="lang" role="group" aria-label="Language / 言語">
+      <button type="button" id="langJa" aria-pressed="true">日本語</button>
+      <button type="button" id="langKo" aria-pressed="false">한국어</button>
+    </div>
+  </div>
+  <div class="mosaic" id="mosaic" aria-hidden="true"></div>
+</header>
+
+<style>
+.notice{background:light-dark(#e8f5fc,#0a2148);border-bottom:1px solid var(--line);font-size:14px}
+.notice .wrap{padding-block:10px;display:flex;gap:10px;align-items:flex-start}
+.notice b{color:light-dark(var(--blue-d),#7fd0f2);flex:none}
+</style>
+<div class="notice"><div class="wrap"><b data-t="noticeHead">年末年始</b><span data-t="notice">12/29〜1/5頃は休業・時短営業の店が多くなります。来店前に電話で確認してください。</span></div></div>
+
+<style>
+.ctrl{position:relative;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+@media(min-width:960px){.ctrl{position:sticky;top:0}}
+.ctrl .wrap{padding-block:12px;display:grid;gap:10px}
+.row1{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.search{flex:1 1 260px;position:relative}
+.search input{width:100%;min-height:44px;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:0 14px 0 40px;background:var(--panel)}
+.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:18px;height:18px;stroke:var(--muted)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex:none}
+.seg button{border:0;background:none;min-height:44px;padding:0 16px;font-size:15px}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--chip-on);color:#fff;font-weight:700}
+.chips{display:flex;gap:8px;padding-bottom:2px}
+.chip{flex:none;border:1px solid var(--line);background:var(--bg);border-radius:999px;min-height:40px;padding:0 14px;font-size:14px;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--chip-on);border-color:var(--chip-on);color:#fff;font-weight:700}
+.chip.tog[aria-pressed=true]{background:var(--green-d);border-color:var(--green-d)}
+.row3{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row3 select{min-height:40px;border:1px solid var(--line);border-radius:999px;background:var(--bg);padding:0 12px;font-size:14px}
+.fbtn{display:none}.fmore{display:grid;gap:10px}
+@media(max-width:959px){.fbtn{display:inline-flex;align-items:center;gap:6px}.fmore{display:none}.ctrl.open .fmore{display:grid}}
+.fbtn b{background:var(--green-d);color:#fff;border-radius:999px;font-size:13px;min-width:22px;padding:1px 6px;text-align:center}
+.nw{white-space:nowrap}
+.reset{border:0;background:none;color:light-dark(var(--blue-d),#7fd0f2);text-decoration:underline;min-height:40px;font-size:14px;padding:0 6px}
+</style>
+<section class="ctrl" id="ctrl" aria-label="filters">
+  <div class="wrap">
+    <div class="row1">
+      <label class="search"><span class="vh" data-t="searchLabel">検索</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" autocomplete="off" data-tp="searchPh" placeholder="店名・料理・エリアで検索">
+      </label>
+      <div class="seg" role="group" id="mealSeg">
+        <button type="button" data-meal="all" aria-pressed="true" data-t="mealAll">すべて</button>
+        <button type="button" data-meal="L" aria-pressed="false" data-t="mealL">ランチ</button>
+        <button type="button" data-meal="D" aria-pressed="false" data-t="mealD">ディナー</button>
+      </div>
+      <button type="button" class="chip fbtn" id="fToggle" aria-expanded="false" aria-controls="fMore"><span data-t="filters">絞り込み</span><b id="fCount" hidden></b></button>
+    </div>
+    <div class="fmore" id="fMore">
+    <div class="chips scroll" id="genreChips" role="group"></div>
+    <div class="row3">
+      <div class="chips scroll" id="areaChips" role="group"></div>
+      <button type="button" class="chip tog" id="fOpen" aria-pressed="false" data-t="openNow">いま営業中</button>
+      <button type="button" class="chip tog" id="fFav" aria-pressed="false" data-t="favOnly">★ 行きたい</button>
+      <button type="button" class="chip tog" id="fNomi" aria-pressed="false" data-t="nomiOnly">飲み放題あり</button>
+      <button type="button" class="chip tog" id="fPpt" aria-pressed="false" data-t="pptOnly">おすすめ</button>
+      <label><span class="vh" data-t="sortLabel">並び替え</span>
+        <select id="sort"><option value="num" data-t="sortNum">番号順</option><option value="dist" data-t="sortDist">駅から近い順</option></select>
+      </label>
+      <button type="button" class="reset" id="reset" data-t="reset">条件をリセット</button>
+    </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.tabs{display:none}
+@media(max-width:959px){
+  .tabs{display:flex;gap:8px;margin:14px 0 0}
+  .tabs a{flex:1;text-align:center;border:1px solid var(--line);border-radius:10px;min-height:44px;line-height:42px;text-decoration:none;color:var(--ink);font-weight:500}
+  .tabs a[aria-current=page]{background:var(--chip-on);border-color:var(--chip-on);color:#fff;font-weight:700}
+  body[data-tab=list] #mapPane{display:none}
+  body[data-tab=map] #listPane{display:none}
+}
+.layout{display:grid;gap:22px;padding-block:16px 44px}
+@media(min-width:960px){
+  .layout{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:start}
+  #mapPane{position:sticky;top:calc(var(--ctrl-h,180px) + 12px);height:calc(100vh - var(--ctrl-h,180px) - 28px);min-height:460px}
+}
+.count{margin:0 0 10px;color:var(--muted);font-size:14px}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.card{position:relative;background:var(--panel);border-radius:14px;border:1px solid transparent;transition:border-color .15s}
+.card:hover,.card.hl{border-color:var(--blue)}
+.card-main{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;width:100%;text-align:left;background:none;border:0;padding:14px 56px 14px 14px;border-radius:14px}
+.num{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:15px;background:var(--navy)}
+.num.m-L{background:var(--green-d)}.num.m-D{background:var(--blue-d)}.num.m-LD{background:var(--navy2);box-shadow:inset 0 0 0 3px var(--green),inset 0 0 0 6px var(--navy2)}
+.ctop{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:13px;color:var(--muted)}
+.pill{display:inline-block;font-size:13px;line-height:1;padding:5px 8px;border-radius:999px;font-weight:700;color:#fff;background:var(--navy)}
+.pill.ppt{background:var(--green-d)}.pill.nomi{background:light-dark(#e6f4fb,#0b3150);color:light-dark(var(--blue-d),#8fdcff)}
+.chip small{font-size:13px;opacity:.75;margin-left:2px}.pill.chk{background:light-dark(#fff3c4,#4a3b00);color:light-dark(#6b5200,#ffe38a)}
+.card h3{margin:2px 0 0;font-size:18px;line-height:1.35}
+.sub{margin:0;font-size:13px;color:var(--muted)}
+.meta{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.today{margin:6px 0 0;font-size:14px;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.st{font-weight:700;font-size:13px;padding:2px 8px;border-radius:6px}
+.st.o{background:light-dark(#e2f3df,#123a1a);color:light-dark(#1f6a1a,#9fe08f)}
+.st.c{background:light-dark(#e6e7e8,#1d2a48);color:var(--muted)}
+.fav{position:absolute;top:10px;right:8px;width:44px;height:44px;border-radius:50%;border:0;background:none;font-size:22px;line-height:1;color:var(--muted)}
+.fav[aria-pressed=true]{color:#e3a300}
+.empty{padding:30px 10px;text-align:center;color:var(--muted)}
+</style>
+<main class="wrap layout" id="main">
+  <nav class="tabs" aria-label="view">
+    <a href="#list" id="tabList" aria-current="page" data-t="tabList">リスト</a>
+    <a href="#map" id="tabMap" data-t="tabMap">マップ</a>
+  </nav>
+  <section id="listPane" aria-labelledby="countLine">
+    <p class="count" id="countLine" aria-live="polite"></p>
+    <ol class="list" id="list"></ol>
+    <p class="empty" id="empty" hidden data-t="empty">条件に合う店がありません。</p>
+  </section>
+
+  <style>
+  #mapPane{display:flex;flex-direction:column;background:var(--panel);border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .mhead{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--bg)}
+  .legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--muted);margin:0;padding:0;list-style:none}
+  .legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+  .mapbox{position:relative;flex:1;min-height:380px}
+  @media(max-width:959px){.mapbox{height:72vh}}
+  #map{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:manipulation}
+  .mnote{margin:0;padding:8px 12px;font-size:13px;color:var(--muted);background:var(--bg);border-top:1px solid var(--line)}
+  .pin{cursor:pointer}
+  .pin circle{stroke:#fff;stroke-width:2}
+  .pin text{fill:#fff;font-weight:800;font-size:12.5px;text-anchor:middle;pointer-events:none}
+  .pin.hl circle,.pin:focus-visible circle{stroke:#e3a300;stroke-width:4}
+  .pin:focus{outline:none}
+  .lbl{font-size:13px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--land);stroke-width:4px;stroke-linejoin:round}
+  .lbl.w{fill:#fff;stroke:none}.lbl.r{fill:light-dark(#0a6f9c,#9edcf7)}
+  #map.wide .lc{display:none}
+  .cluster{cursor:pointer}
+  .cluster rect{fill:var(--navy2);stroke:#fff;stroke-width:2}
+  .cluster text{fill:#fff;font-size:13px;font-weight:700;text-anchor:middle}
+  </style>
+  <section id="mapPane" aria-label="map">
+    <div class="mhead">
+      <div class="seg" role="group" id="viewSeg">
+        <button type="button" data-view="zoom" aria-pressed="false" data-t="viewZoom">末広・栄町</button>
+        <button type="button" data-view="center" aria-pressed="true" data-t="viewCenter">中心部</button>
+        <button type="button" data-view="wide" aria-pressed="false" data-t="viewWide">広域</button>
+      </div>
+      <ul class="legend">
+        <li><i style="background:var(--green)"></i><span data-t="lgL">ランチ</span></li>
+        <li><i style="background:var(--blue)"></i><span data-t="lgD">ディナー</span></li>
+        <li><i style="background:var(--navy2);box-shadow:0 0 0 2px var(--green)"></i><span data-t="lgLD">昼・夜</span></li>
+        <li><i style="background:#e3a300;border-radius:2px;transform:rotate(45deg) scale(.8)"></i><span data-t="lgOffice">釧路事務所</span></li>
+      </ul>
+    </div>
+    <div class="mapbox"><svg id="map" role="img" aria-labelledby="mapTitle" preserveAspectRatio="xMidYMid meet"><title id="mapTitle">釧路中心部の概略地図</title></svg></div>
+    <p class="mnote" data-t="mapNote">概略図（位置関係の目安）。ピンは町丁目単位の代表点をもとにした目安の位置です。店が集まる末広・栄町は「末広・栄町」で拡大、車で5〜10分の店は「広域」で表示。正確な場所は各店の「Googleマップで開く」から確認してください。</p>
+  </section>
+</main>
+
+<style>
+.scrim{position:fixed;inset:0;background:#00153d8c;z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(500px,100%);background:var(--bg);z-index:41;transform:translateX(102%);transition:transform .25s ease;display:flex;flex-direction:column;box-shadow:-8px 0 30px #0003}
+.drawer.on{transform:none}
+.dhead{background:var(--navy);color:#fff;padding:16px 16px 14px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:start}
+.dhead .num{width:44px;height:44px;font-size:16px}
+.dhead h2{margin:0;font-size:22px;line-height:1.3}
+.dhead .sub{color:#c7d2e4}
+.x{width:44px;height:44px;border-radius:50%;border:1px solid #ffffff59;background:none;color:#fff;font-size:22px;line-height:1}
+.dbody{overflow-y:auto;padding:16px 18px 24px;flex:1}
+.dpills{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.dpills .pill.l{background:var(--green-d)}.dpills .pill.d{background:var(--blue-d)}.dpills .pill.g{background:light-dark(#e6e7e8,#1d2a48);color:var(--ink)}
+.desc{margin:0 0 10px;font-size:16px}
+.rec{margin:0 0 16px;font-size:15px}.rec b{color:light-dark(var(--green-d),#8fd67f)}
+.info{margin:0;display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:8px 12px;font-size:15px;border-top:1px solid var(--line);padding-top:14px}
+.info dt{color:var(--muted);font-weight:500}
+.info dd{margin:0}
+.info a{color:light-dark(var(--blue-d),#7fd0f2)}
+.hrs{margin:0;padding:0;list-style:none}
+.memo{margin:16px 0 0;padding:12px 14px;border-radius:10px;background:light-dark(#fff8dc,#2d2606);font-size:14px}
+.memo b{display:block;margin-bottom:2px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);text-decoration:none;color:var(--ink);font-size:15px;font-weight:500}
+.btn.p{background:var(--blue-d);border-color:var(--blue-d);color:#fff}
+.btn[aria-pressed=true]{background:#fff4cc;border-color:#e3a300;color:#5b4300}
+.src{margin:18px 0 0;font-size:13px;color:var(--muted)}
+.src ul{margin:4px 0 0;padding-left:18px}
+.src a{color:light-dark(var(--blue-d),#7fd0f2);overflow-wrap:anywhere}
+.dfoot{display:flex;justify-content:space-between;gap:8px;padding:10px 14px;border-top:1px solid var(--line)}
+.toast{font-size:13px;color:var(--green-d);margin-left:4px}
+</style>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dName" aria-hidden="true" inert>
+  <div class="dhead">
+    <span class="num" id="dNum"></span>
+    <div><h2 id="dName"></h2><p class="sub" id="dSub"></p></div>
+    <button type="button" class="x" id="dClose" aria-label="閉じる">×</button>
+  </div>
+  <div class="dbody" id="dBody"></div>
+  <div class="dfoot">
+    <button type="button" class="btn" id="dPrev" data-t="prev">← 前の店</button>
+    <button type="button" class="btn" id="dNext" data-t="next">次の店 →</button>
+  </div>
+</aside>
+
+<style>
+.foot{background:var(--navy);color:#d2dae7;font-size:14px}
+.foot .wrap{padding-block:28px 34px;display:grid;gap:10px}
+.foot h2{margin:0 0 4px;color:#fff;font-size:18px}
+.foot p{margin:0;max-width:90ch}
+.foot small{color:#9fb0c9}
+</style>
+<footer class="foot">
+  <div class="wrap">
+    <h2 data-t="footHead">データについて</h2>
+    <p data-t="foot1">営業時間・定休日・予算は、2026年12月時点の各サイト掲載情報（食べログ、ホットペッパー、店舗の公式情報など）をもとにまとめた目安です。祝日・年末年始・臨時休業は反映していません。来店前に各店へご確認ください。</p>
+    <p data-t="foot2">1〜11番は社内PPT「釧路 ランチ＆ディナーマップ（2026年12月版）」スライド2〜4の掲載店です。PPTの値と今回の調査結果が異なる項目は、各店の「メモ」に両方を記載しています。</p>
+    <p data-t="foot3">「いま営業中」は日本時間の現在時刻と掲載時間から計算した目安です。</p>
+    <p data-t="foot4">地図は位置関係の目安を示す概略図です。ピンの位置は町丁目単位の代表点（Geolonia 住所データ／国土交通省 位置参照情報ほか）をもとにしています。</p>
+    <small data-t="foot5">2026年12月版・調査日 2026-12-18</small>
+  </div>
+</footer>
+
+<script type="application/json" id="data">[{"n":1,"ppt":3,"name":"レストラン泉屋 総本店","kana":"れすとらん いずみや","ko":"레스토랑 이즈미야 총본점","g":"local","gj":"スパカツ・洋食","gk":"스파카츠·양식","meal":"LD","area":"B","addr":"釧路市末広町2-28","tel":"0154-24-4611","m":954,"h":[["0123456","11:00","21:00"]],"lo":"L.O. 20:30","cx":["tue1"],"bl":"¥1,000〜1,999","bd":"¥1,000〜1,999","dj":"鉄板にミートソーススパゲティとトンカツをのせた釧路名物「スパカツ」発祥の洋食店。1959年創業で、普通盛りでも量はたっぷり。","dk":"뜨거운 철판에 미트소스 스파게티와 돈가스를 올린 구시로 명물 '스파카츠'의 원조 양식당. 1959년 창업, 보통 사이즈도 양이 넉넉하다.","rj":"スパカツ","rk":"스파카츠","tags":["room","big","nosmk","solo"],"pj":"3・4階に宴会室（最大40名）","pk":"3·4층 연회실(최대 40명)","nj":"社内PPTでは定休「無休」。店舗の公式確認情報では「月1回 火曜休（要確認）」のため更新。土日祝は席の予約不可。","nk":"사내 PPT에는 '연중무휴'로 되어 있으나, 가게가 확인한 공식 정보는 '월 1회 화요일 휴무(확인 필요)'라 수정. 주말·공휴일은 좌석 예약 불가.","src":[["食べログ","https://tabelog.com/hokkaido/A0112/A011201/1000970/"],["GLTJP（店舗公式確認）","https://www.gltjp.com/ja/directory/item/15458/"]],"lat":42.9825,"lng":144.386815},{"n":2,"ppt":3,"name":"らーめん まるひら","kana":"まるひら","ko":"라멘 마루히라","g":"ramen","gj":"釧路ラーメン（朝ラー）","gk":"구시로 라멘(아침 라멘)","meal":"L","area":"C","addr":"釧路市浦見8-1-13","tel":"0154-41-7233","mc":1850,"car":7,"h":[["01256","09:30","14:00"]],"lo":"麺切れ終了","lok":"면 소진 시 종료","bl":"〜¥999","dj":"朝9時半に開く「朝ラー」の老舗。メニューは醤油と塩だけで、魚介だしのスープに細縮れ麺。","dk":"아침 9시 반에 문을 여는 '아침 라멘' 노포. 메뉴는 간장과 소금 두 가지뿐이고, 해산물 육수에 가는 꼬불면.","rj":"正油ラーメン・塩ラーメン","rk":"간장 라멘·소금 라멘","tags":["nosmk","park","solo"],"nj":"麺がなくなり次第終了。店前と向かいに駐車場あり。","nk":"면이 떨어지면 영업 종료. 가게 앞과 맞은편에 주차장 있음.","src":[["食べログ","https://tabelog.com/hokkaido/A0112/A011201/1004357/"]],"lat":42.974436,"lng":144.377331},{"n":3,"ppt":3,"name":"インデアン 釧路あさひ町店","kana":"いんであん","ko":"인디언 구시로 아사히마치점","g":"light","gj":"十勝のご当地カレー","gk":"도카치 지역 카레","meal":"LD","area":"A","addr":"釧路市川上町9-7 ビッグハウス釧路旭町店1F","tel":"0154-21-8885","m":742,"h":[["0123456","11:00","21:00"]],"cx":["bighouse"],"chk":true,"bl":"〜¥999","bd":"〜¥999","dj":"帯広生まれのご当地ルーカレー。ルーは3種類から選べ、カツやエビのトッピングが定番。","dk":"오비히로에서 시작된 지역 카레. 루 3종 중에서 고르고 돈가스·새우 토핑이 인기.","rj":"インデアンカレー＋カツ","rk":"인디언 카레 + 돈가스 토핑","tags":["nosmk","nores","park","solo"],"nj":"営業時間は社内PPTの記載値（食べログには掲載なし）。スーパー「ビッグハウス」の1階。","nk":"영업시간은 사내 PPT 기재값(타베로그에는 미기재). 슈퍼 '빅하우스' 1층.","src":[["食べログ","https://ssl.tabelog.com/en/hokkaido/A0112/A011201/1037890/"]],"lat":42.987419,"lng":144.389337},{"n":4,"ppt":3,"name":"釧路和商市場","kana":"くしろ わしょういちば","ko":"구시로 와쇼 시장","g":"local","gj":"勝手丼・市場","gk":"갓테동·시장","meal":"L","area":"A","addr":"釧路市黒金町13-25","tel":"0154-22-3226","m":217,"h":[["123456","08:00","17:00"]],"cx":["sunopen"],"bl":"¥2,000〜2,999","dj":"ご飯を買い、場内の店で好きな刺身を1切れずつのせる「勝手丼」の市場。駅から歩いてすぐ。","dk":"밥을 산 뒤 시장 안 가게들에서 원하는 회를 한 점씩 골라 올리는 '갓테동'의 시장. 역에서 바로.","rj":"勝手丼","rk":"갓테동(골라 담는 해산물 덮밥)","tags":["nosmk","park","solo"],"nj":"日曜は休み（臨時営業あり）。市場利用で駐車場2時間無料。","nk":"일요일 휴무(임시 영업일 있음). 시장 이용 시 주차 2시간 무료.","src":[["食べログ","https://tabelog.com/hokkaido/A0112/A011201/1000181/"],["るるぶ","https://rurubu.jp/andmore/spot/80000797"]],"lat":42.989141,"lng":144.380821},{"n":5,"ppt":3,"name":"竹老園 東家総本店","kana":"ちくろうえん あずまや","ko":"지쿠로엔 아즈마야 총본점","g":"light","gj":"そば","gk":"소바","meal":"L","area":"C","addr":"釧路市柏木町3-19","tel":"0154-41-6291","mc":2260,"car":9,"h":[["013456","11:00","16:00"]],"bl":"¥1,000〜1,999","dj":"緑色の茶そばや卵黄で打つそば、名物「そば寿司」で知られる老舗。庭を望む広い座敷がある。","dk":"초록빛 차 소바와 노른자로 반죽한 소바, 명물 '소바 스시'로 알려진 노포. 정원이 보이는 넓은 좌식석.","rj":"かしわぬき・そば寿司","rk":"가시와누키·소바 스시","tags":["room","big","nosmk","park"],"pj":"宴会 最大40名（着席）","pk":"연회 최대 40명(착석)","nj":"車で約9分。駐車場・座敷・個室あり。","nk":"차로 약 9분. 주차장·좌식석·룸 있음.","src":[["ホットペッパー","https://www.hotpepper.jp/strJ000100199/"]],"lat":42.972016,"lng":144.392831},{"n":6,"ppt":4,"name":"炉ばた 鱗","kana":"うろこ","ko":"로바타 우로코","g":"robata","gj":"炉ばた焼き","gk":"로바타야키","meal":"D","area":"B","addr":"釧路市末広町2-24","tel":"0154-22-4001","m":990,"h":[["123456","17:00","24:00"]],"lo":"L.O. 23:30","chk":true,"bd":"¥6,000〜7,999","dj":"炭火の炉の前で焼き手が魚介を焼き上げる炉ばた。大ぶりの牡蠣やホッケが名物。","dk":"숯불 화로 앞에서 직원이 해산물을 구워 주는 로바타. 큼직한 굴과 홋케(임연수어)가 명물.","rj":"牡蠣・ホッケ","rk":"굴·홋케","tags":["smk","res"],"nj":"社内PPTでは「17:00〜23:00（日曜〜22時）」。食べログでは「月〜土 17:00〜24:00、日曜定休」と異なるため要確認。週末は予約を。","nk":"사내 PPT는 '17:00~23:00(일요일 ~22시)', 타베로그는 '월~토 17:00~24:00, 일요일 휴무'로 달라 확인 필요. 주말은 예약 추천.","src":[["食べログ","https://tabelog.com/hokkaido/A0112/A011201/1002267/"]],"lat":42.982635,"lng":144.386361},{"n":7,"ppt":4,"name":"BUKU・BUKU あわ家","kana":"ぶくぶく あわや","ko":"부쿠부쿠 아와야","g":"sushi","gj":"寿司（スナック）","gk":"스시(스낵바)","meal":"D","area":"B","addr":"釧路市末広町5-13 6階","tel":"0154-23-4040","m":750,"h":[["123456","19:30","28:00"]],"cx":["hol"],"bd":"約¥7,000","dj":"スナック形式で握りと刺身が味わえる店。カラオケもあり、2軒目向き。","dk":"스낵바 형식으로 니기리 스시와 회를 즐기는 가게. 노래방도 있어 2차로 좋다.","rj":"握り・刺身","rk":"니기리·회","tags":["smk"],"nj":"席料あり・喫煙可。社内PPTのメモでは、指定の「寿司あわや」をこの店と判断して掲載している。","nk":"자릿세 있음·흡연 가능. 사내 PPT 메모에 따르면 지정된 '스시 아와야'를 이 가게로 판단해 수록했다.","src":[["AutoReserve","https://autoreserve.com/en/restaurants/hjs2EMaMuW9gHLtdK7fk"]],"lat":42.984466,"lng":144.386395},{"n":8,"ppt":4,"name":"成吉思汗ダイニング ゼロイチ","kana":"ぜろいち","ko":"징기스칸 다이닝 제로이치","g":"meat","gj":"ジンギスカン","gk":"징기스칸(양고기)","meal":"D","area":"A","addr":"釧路市黒金町7-3 釧新ビル1F","tel":"0154-68-4399","m":600,"h":[["123456","17:00","22:00"]],"lo":"L.O. 21:30","cx":["hol","irr"],"bd":"約¥5,000","dj":"南部鉄器の深鍋で、自家製ダレのラムを部位ごとに焼くジンギスカン店。","dk":"남부 철기 깊은 냄비에 자가제 소스로 양고기를 부위별로 굽는 징기스칸 전문점.","rj":"部位別のラム","rk":"부위별 양고기","tags":["res"],"nj":"社内PPTは「日曜・不定休」。予約サイトでは日曜・祝日休。部位の説明つき、英語メニューあり。","nk":"사내 PPT는 '일요일·부정기 휴무', 예약 사이트는 일요일·공휴일 휴무. 부위 설명이 있고 영어 메뉴도 있다.","src":[["ホットペッパー","https://www.hotpepper.jp/strJ004025072/"],["AutoReserve","https://autoreserve.com/en/restaurants/aRJfCVLB4JHVGeZXjRGj"]],"lat":42.985038,"lng":144.382129},{"n":9,"ppt":4,"name":"焼肉 つるみ","kana":"つるみ","ko":"야키니쿠 쓰루미","g":"meat","gj":"焼肉","gk":"야키니쿠","meal":"D","area":"B","addr":"釧路市栄町4-2","tel":"0154-22-6695","m":884,"h":[["013456","17:00","21:30"]],"lo":"L.O. 21:00","bd":"約¥5,500","dj":"厳選牛を特製ダレとスパイス塩で。2階の掘りごたつ席は最大16名で会食向き。","dk":"엄선한 소고기를 특제 소스와 스파이스 소금으로. 2층 호리고타쓰석은 최대 16명이라 회식에 좋다.","rj":"厳選牛カルビ","rk":"엄선 소갈비","tags":["room","big"],"pj":"2階 掘りごたつ席 最大16名・店舗貸切可","pk":"2층 호리고타쓰석 최대 16명·통대관 가능","nj":"社内PPTでは定休「月曜か火曜」。ホットペッパー掲載情報では火曜定休のため更新。","nk":"사내 PPT에는 '월요일 또는 화요일 휴무'. 핫페퍼 게재 정보는 화요일 휴무라 수정.","src":[["ホットペッパー","https://www.hotpepper.jp/strJ000903344/appearance/"],["NAVITIME（ホットペッパー掲載情報）","https://www.navitime.co.jp/category/0307/01206/"]],"lat":42.984321,"lng":144.38811},{"n":10,"ppt":4,"name":"つぶ焼 かど屋","kana":"かどや","ko":"쓰부야키 가도야","g":"local","gj":"つぶ焼き・ラーメン","gk":"쓰부야키·라멘","meal":"D","area":"B","addr":"釧路市栄町4-1","tel":"0154-24-4039","m":805,"h":[["123456","17:00","24:30"]],"lo":"L.O. 0:00","bd":"¥1,000〜2,999","dj":"名物のつぶ焼きと醤油ラーメンだけの小さな老舗。食べ方は店の人が教えてくれる。","dk":"명물 쓰부야키(소라구이)와 간장 라멘만 파는 작은 노포. 먹는 법은 가게 분이 알려준다.","rj":"つぶ焼き・醤油ラーメン","rk":"쓰부야키·간장 라멘","tags":["smk","solo"],"nj":"社内PPTでは「〜24:00」。食べログでは翌0:30まで（L.O. 0:00）。","nk":"사내 PPT는 '~24:00', 타베로그는 다음 날 0:30까지(L.O. 0:00).","src":[["食べログ","https://tabelog.com/hokkaido/A0112/A011201/1017376/"]],"lat":42.984378,"lng":144.387635},{"n":11,"ppt":4,"name":"河むら 釧路本店","kana":"かわむら","ko":"가와무라 구시로 본점","g":"ramen","gj":"釧路ラーメン（〆の一杯）","gk":"구시로 라멘(마무리 한 그릇)","meal":"LD","area":"B","addr":"釧路市末広町5-2","tel":"0154-24-5334","m":774,"h":[["123456","11:00","14:00"],["123456","18:30","23:00"],["0","11:00","14:00"]],"cx":["nye"],"chk":true,"bl":"¥1,000〜1,999","bd":"¥1,000〜1,999","dj":"あっさり醤油に細縮れ麺の釧路ラーメンの名店。昼も夜も営業し、飲んだ後の〆にも。","dk":"담백한 간장 국물에 가는 꼬불면, 구시로 라멘의 명가. 점심·저녁 모두 영업해 술자리 마무리로도.","rj":"醤油ラーメン","rk":"간장 라멘","tags":["nosmk","nores","solo"],"nj":"日曜・祝日は昼のみという情報あり（要確認）。予約不可。","nk":"일요일·공휴일은 점심만 영업한다는 정보 있음(확인 필요). 예약 불가.","src":[["食べログ","https://tabelog.com/hokkaido/A0112/A011201/1001176/"],["まっぷる","https://www.mapple.net/original/392841/"]],"lat":42.984615,"lng":144.385833},{"n":12,"name":"魚一らーめん工房","kana":"うおっち","ko":"우옷치 라멘 공방","g":"ramen","gj":"ラーメン（魚醤）","gk":"라멘(어간장)","meal":"L","area":"A","addr":"釧路市幸町13-1 釧路丹頂市場内","tel":"0154-23-4541","mc":370,"h":[["012456","09:00","16:30"]],"lo":"スープ切れ終了","lok":"육수 소진 시 종료","chk":true,"bl":"〜¥1,999","dj":"くしろ丹頂市場の一角にあるラーメン店。自家製の魚醤を使った個性派の一杯が看板。","dk":"구시로 단초 시장 한편의 라멘집. 직접 만든 어간장을 쓴 개성 있는 한 그릇이 간판.","rj":"魚醤ラーメン（冬はカキラーメンも）","rk":"어간장 라멘(겨울엔 굴 라멘도)","tags":["park","solo"],"nj":"定休日は情報源により記載が異なる（水曜休の記載あり）。市場共用の駐車場あり。","nk":"휴무일은 정보원마다 다름(수요일 휴무라는 기재 있음). 시장 공용 주차장 있음.","src":[["NAVITIME","https://www.navitime.co.jp/category/03/01206/"],["食べログまとめ","https://tabelog.com/matome/28372/"]],"lat":42.988923,"lng":144.37828},{"n":13,"name":"銀水","kana":"ぎんすい","ko":"긴스이","g":"ramen","gj":"釧路ラーメン","gk":"구시로 라멘","meal":"L","area":"A","addr":"釧路市浪花町12-1","tel":"0154-24-7041","m":517,"h":[["1456","11:00","19:00"],["02","11:00","16:00"]],"lo":"L.O. 18:30","bl":"〜¥1,999","dj":"昔ながらの釧路ラーメンの専門店。駅から近く、昼に使いやすい。","dk":"옛날식 구시로 라멘 전문점. 역에서 가까워 점심에 가기 편하다.","rj":"醤油ラーメン・味噌ラーメン","rk":"간장 라멘·된장 라멘","tags":["nosmk","park"],"nj":"祝日は11:00〜16:00。駐車場あり。","nk":"공휴일은 11:00~16:00. 주차장 있음.","src":[["食べログ","https://tabelog.com/hokkaido/A0112/A011201/1001111/"]],"lat":42.98741,"lng":144.375984},{"n":14,"name":"ラーメン屋 夏堀","kana":"なつぼり","ko":"라멘야 나쓰보리","g":"ramen","gj":"釧路ラーメン","gk":"구시로 라멘","meal":"L","area":"A","addr":"釧路市春日町4-3","tel":"0154-35-3812","m":655,"h":[["1245","11:00","15:00"],["06","11:00","15:00"],["06","17:00","20:00"]],"lo":"L.O. 14:45／19:45","bl":"〜¥999","dj":"あっさりスープに細ちぢれ麺。道産の白髪ねぎを山盛りにした「ねぎラーメン」が人気。","dk":"담백한 국물에 가는 꼬불면. 홋카이도산 채 썬 대파를 수북이 올린 '파 라멘'이 인기.","rj":"ねぎラーメン","rk":"파 라멘","tags":["nosmk","park"],"nj":"水曜が祝日の場合は翌木曜休。駐車場あり（店前8台ほか）。","nk":"수요일이 공휴일이면 다음 날 목요일 휴무. 주차장 있음(가게 앞 8대 등).","src":[["食べログ","https://tabelog.com/hokkaido/A0112/A011201/1047518/"]],"lat":42.996603,"lng":144.377221},{"n":15,"name":"松風庵","ko":"松風庵 (소바집)","g":"light","gj":"そば","gk":"소바","meal":"L","area":"A","addr":"釧路市黒金町6-1","tel":"0154-22-3718","m":649,"h":[["123456","11:00","14:00"]],"cx":["hol"],"bl":"〜¥999","dj":"駅に近いそば店。平日と土曜の昼だけ営業。","dk":"역에서 가까운 소바집. 평일과 토요일 점심에만 영업.","rj":"そば","rk":"소바","tags":["nosmk","park","solo"],"nj":"昼のみ営業。日曜・祝日休。","nk":"점심만 영업. 일요일·공휴일 휴무.","src":[["食べログ","https://tabelog.com/hokkaido/A0112/A011201/1014066/"]],"lat":42.98445,"lng":144.382313},{"n":16,"name":"喰い処 鮭番屋","kana":"しゃけばんや","ko":"구이도코로 샤케반야","g":"sushi","gj":"海鮮丼・炉端","gk":"해산물 덮밥·로바타","meal":"L","area":"C","addr":"釧路市浜町4-11","tel":"0154-25-0503","mc":1480,"car":6,"h":[["012456","07:30","14:00"]],"lo":"L.O. 13:40","bl":"¥2,000〜2,999","dj":"水産会社直営の食堂。いくら丼のほか、選んだ魚介を炭火で焼いてもらう炉端も楽しめる。","dk":"수산회사 직영 식당. 이쿠라(연어알) 덮밥 외에, 고른 해산물을 숯불에 구워 주는 로바타도 즐길 수 있다.","rj":"いくら食べくらべ丼","rk":"이쿠라 비교 덮밥","tags":["nosmk","park"],"nj":"朝7時半から。西港大橋付近で、駅から車で約6分。","nk":"아침 7시 반부터. 니시코 대교 근처, 역에서 차로 약 6분.","src":[["食べログ","https://tabelog.com/hokkaido/A0112/A011201/1004608/"]],"lat":42.994072,"lng":144.364395},{"n":17,"name":"さんまんま 魚政","kana":"うおまさ","ko":"산만마 우오마사","g":"local","gj":"さんまんま・海鮮","gk":"산만마·해산물","meal":"L","area":"B","addr":"釧路市錦町2-4 釧路フィッシャーマンズワーフMOO 1F","tel":"0154-24-5114","m":977,"h":[["0123456","10:00","17:50"]],"cx":["irr"],"bl":"¥1,000〜1,999","dj":"MOO1階。サンマ1尾を炊き込みご飯で巻いて炙った釧路名物「さんまんま」の店。","dk":"MOO 1층. 꽁치 한 마리를 영양밥으로 말아 구운 구시로 명물 '산만마' 가게.","rj":"さんまんま","rk":"산만마","tags":["nosmk","park"],"nj":"11〜4月の営業時間（店内飲食は17:15まで）。5〜10月は18:50まで。","nk":"11~4월 영업시간(매장 식사는 17:15까지). 5~10월은 18:50까지.","src":[["食べログ","https://tabelog.com/hokkaido/A0112/A011201/1008797/"]],"lat":42.981911,"lng":144.383256},{"n":18,"name":"トップ オブ クシロ（釧路プリンスホテル）","kana":"とっぷ おぶ くしろ","ko":"톱 오브 구시로 (구시로 프린스 호텔)","g":"light","gj":"ホテルレストラン","gk":"호텔 레스토랑","meal":"LD","area":"A","addr":"釧路市幸町7-1 釧路プリンスホテル17F","tel":"0154-31-1275","mc":710,"h":[["0123456","11:45","14:00"],["0123456","17:45","20:45"]],"lo":"L.O. 13:30／20:15","cx":["none"],"bl":"¥1,300〜","bd":"¥2,000〜","dj":"釧路プリンスホテル最上階のレストラン。市街と太平洋を見渡しながら昼・夜の食事ができる。","dk":"구시로 프린스 호텔 최상층 레스토랑. 시내와 태평양을 내려다보며 점심·저녁 식사.","rj":"ランチ・夜景ディナー","rk":"런치·야경 디너","tags":["room","big","nosmk"],"pj":"団体ランチ（ランチブッフェ ¥3,000・要予約）","pk":"단체 점심(런치 뷔페 ¥3,000·예약 필요)","nj":"ホテル17階。貸切・催事の日は営業時間が変わる。","nk":"호텔 17층. 대관·행사일에는 영업시간이 바뀐다.","src":[["ホットペッパー","https://www.hotpepper.jp/strJ004591256/"],["プリンスホテル公式","https://www.princehotels.co.jp/kushiro/restaurant/top_kushiro/"],["プリンスホテル公式（グループ昼食）","https://www.princehotels.co.jp/kushiro/restaurant/group%20lunch/"]],"lat":42.984618,"lng":144.379715},{"n":19,"name":"子熊ラーメン 本店","kana":"こぐまらーめん","ko":"코구마 라멘 본점","g":"ramen","gj":"ラーメン・食堂","gk":"라멘·식당","meal":"LD","area":"A","addr":"釧路市寿3-1-19","tel":"0154-22-7827","m":841,"h":[["0123456","12:00","14:30"],["0123456","19:00","24:00"]],"cx":["irr"],"bl":"〜¥1,999","bd":"¥1,000〜1,999","dj":"昼と夜（19時〜24時）に営業する食堂系ラーメン店。夜遅めの〆にも使える。","dk":"점심과 밤(19~24시)에 영업하는 식당형 라멘집. 늦은 밤 마무리로도 좋다.","rj":"ラーメン","rk":"라멘","tags":["nosmk","park"],"nj":"昼・夜の2部営業。不定休。","nk":"점심·밤 2부 영업. 부정기 휴무.","src":[["食べログ","https://tabelog.com/hokkaido/A0112/A011201/1019444/"]],"lat":42.991808,"lng":144.371124},{"n":20,"name":"スパゲティーハウス ピレネ","kana":"ぴれね","ko":"스파게티 하우스 피레네","g":"light","gj":"洋食・パスタ","gk":"양식·파스타","meal":"L","area":"A","addr":"釧路市共栄大通（釧路駅北口側）","m":360,"q":"スパゲティーハウス ピレネ 釧路","h":[["123456","11:00","14:00"]],"chk":true,"bl":"約¥1,000","dj":"駅北口側の昭和レトロな洋食店。ミートソースにカツレツをのせた一皿が人気。","dk":"역 북쪽 출구 쪽의 쇼와 레트로 양식당. 미트소스에 커틀릿을 올린 메뉴가 인기.","rj":"ミートソースカツレツ","rk":"미트소스 커틀릿","tags":["solo"],"nj":"昼11:00〜14:00は複数の情報源で一致。夜営業（17〜20時）と日曜定休は情報源で異なるため要確認。番地は未確認。","nk":"점심 11:00~14:00은 여러 정보원에서 일치. 저녁 영업(17~20시)과 일요일 휴무는 정보원마다 달라 확인 필요. 상세 번지는 미확인.","src":[["Retty","https://retty.me/theme/200246612/"],["食べログまとめ","https://tabelog.com/matome/28372/"]],"lat":42.992886,"lng":144.381595},{"n":21,"name":"鮨処 なごやか亭 春採店","kana":"なごやかてい","ko":"스시도코로 나고야카테이 하루토리점","g":"sushi","gj":"回転寿司","gk":"회전초밥","meal":"LD","area":"C","addr":"釧路市春採7-1-10","tel":"0154-46-2233","mc":3150,"car":5,"h":[["0123456","11:00","22:00"]],"cx":["none"],"bl":"¥2,000〜2,999","bd":"¥2,000〜2,999","dj":"釧路発の回転寿司チェーンの1号店。名物は器からあふれるほど盛る「こぼれイクラ」。","dk":"구시로에서 시작된 회전초밥 체인의 1호점. 명물은 그릇 밖으로 넘치게 담는 '고보레 이쿠라'.","rj":"こぼれイクラ","rk":"고보레 이쿠라(넘치는 연어알)","tags":["big","part","park"],"nj":"駅から車で約5分。大型駐車場あり。","nk":"역에서 차로 약 5분. 대형 주차장 있음.","src":[["食べログ","https://tabelog.com/hokkaido/A0112/A011201/1005224/"],["るるぶ","https://rurubu.jp/andmore/spot/80000860"]],"lat":42.978059,"lng":144.41655},{"n":22,"name":"季の味 海道","kana":"きのあじ かいどう","ko":"기노아지 가이도","g":"izakaya","gj":"和食・原始焼き","gk":"일식·겐시야키","meal":"LD","area":"B","addr":"釧路市末広町3-1-4","tel":"090-9380-1894","mc":910,"h":[["1245","17:00","24:00"],["06","11:00","13:00"],["06","17:00","24:00"]],"lo":"L.O. 23:00","dj":"囲炉裏で焼く「原始焼き」と旬の刺身の和食店。土日の昼は海鮮丼を数量限定で出す。","dk":"화로에 꽂아 굽는 '겐시야키'와 제철 회의 일식점. 주말 점심에는 해산물 덮밥을 한정 판매.","rj":"原始焼き・本マグロ","rk":"겐시야키·참다랑어","tags":["room","big"],"pj":"個室 最大30名","pk":"룸 최대 30명","nj":"土日昼は海鮮丼20食限定（なくなり次第終了）。最大30名の個室あり。","nk":"주말 점심은 해산물 덮밥 20그릇 한정(소진 시 종료). 최대 30명 룸 있음.","src":[["旅色","https://tabiiro.jp/gourmet/article/kushiro-gurume/"]],"lat":42.983261,"lng":144.386429},{"n":23,"name":"炉ばた","kana":"ろばた","ko":"로바타","g":"robata","gj":"炉ばた焼き（発祥の店）","gk":"로바타야키(원조)","meal":"D","area":"B","addr":"釧路市栄町3-1","tel":"0154-22-6636","m":883,"h":[["123456","17:00","23:00"]],"lo":"L.O. 22:30","bd":"¥6,000〜14,999","dj":"炉端焼き発祥の店として知られる老舗。コの字カウンターの中央で焼き手が炭火で焼き上げる。","dk":"로바타야키의 원조로 알려진 노포. ㄷ자 카운터 가운데에서 숯불로 구워 준다.","rj":"ホッケ・蒸し牡蠣","rk":"홋케·찐 굴","tags":["smk","res"],"nj":"カウンター約20席のみ。夏の観光シーズンは予約不可との記載あり。予算は口コミ集計で幅がある。","nk":"카운터 약 20석뿐. 여름 관광 시즌에는 예약 불가라는 기재 있음. 예산은 리뷰 집계에 따라 편차가 크다.","src":[["食べログ","https://tabelog.com/hokkaido/A0112/A011201/1000010/"]],"lat":42.983661,"lng":144.388462},{"n":24,"name":"鳥松","kana":"とりまつ","ko":"도리마쓰","g":"local","gj":"ザンギ（発祥の店）","gk":"잔기(원조)","meal":"D","area":"B","addr":"釧路市栄町3-1","tel":"0154-22-9761","m":886,"h":[["123456","17:00","23:00"]],"bd":"¥1,000〜1,999","dj":"ザンギ発祥の店。骨付きのぶつ切りをラードで揚げ、サラサラの秘伝ダレで食べる。","dk":"잔기(홋카이도식 닭튀김)의 원조. 뼈째 토막 낸 닭을 라드에 튀겨 묽은 비법 소스에 찍어 먹는다.","rj":"骨付きザンギ","rk":"뼈 있는 잔기","tags":["smk","nores"],"nj":"カウンター約10席、予約不可。閉店時刻は情報源により23:00／翌0:30と差あり。テイクアウトは2人前から。","nk":"카운터 약 10석, 예약 불가. 폐점 시각은 정보원마다 23:00/다음 날 0:30으로 차이. 포장은 2인분부터.","src":[["食べログ","https://tabelog.com/hokkaido/A0112/A011201/1010248/"],["ウォーカープラス","https://www.walkerplus.com/article/154410/"]],"lat":42.983767,"lng":144.387518},{"n":25,"name":"炉ばた煉瓦","kana":"ろばたれんが","ko":"로바타 렌가","g":"robata","g2":["izakaya"],"gj":"炉ばた焼き（セルフ炭火）","gk":"로바타야키(셀프 숯불)","meal":"D","area":"B","addr":"釧路市錦町3-5-3","tel":"0154-32-3233","m":885,"h":[["0123456","17:00","23:00"]],"lo":"L.O. 22:00","cx":["none"],"bd":"¥3,000〜4,999","dj":"明治期の煉瓦倉庫を改装した大型店。各席の炭火で魚介を焼くスタイルで、宴会向き。","dk":"메이지 시대 벽돌 창고를 개조한 대형 가게. 자리마다 있는 숯불에 해산물을 굽는 방식이라 단체에 좋다.","rj":"炭火焼きセット・いくら丼","rk":"숯불구이 세트·이쿠라동","tags":["big","nosmk","park","nomi"],"pj":"宴会 最大80名（着席）・貸切60〜80名","pk":"연회 최대 80명(착석)·대관 60~80명","nj":"無休。席は禁煙（店内に喫煙所あり）。ANAクラウンプラザホテルの裏。","nk":"연중무휴. 좌석은 금연(가게 안 흡연소 있음). ANA 크라운 플라자 호텔 뒤편.","src":[["食べログ","https://tabelog.com/hokkaido/A0112/A011201/1001169/"],["旅色","https://tabiiro.jp/gourmet/s/303055-kushiro-robata-renga/"],["ぐるなび","https://r.gnavi.co.jp/h211200/"]],"lat":42.982633,"lng":144.382897},{"n":26,"name":"港釧路の炉端焼き 虎や","kana":"とらや","ko":"로바타야키 도라야","g":"robata","g2":["izakaya"],"gj":"炉ばた焼き","gk":"로바타야키","meal":"D","area":"B","addr":"釧路市末広町2-9-1 ライオンビル釧路館1F","tel":"0154-25-0511","m":951,"h":[["123456","17:00","22:30"],["0","17:00","21:30"]],"cx":["irr","nye"],"chk":true,"bd":"¥4,000〜5,999","dj":"厚岸産カキの「ガンガン焼き」と特大ホッケが名物の炉端。泉屋の向かい、川沿い。","dk":"앗케시산 굴 '깡통찜'과 특대 홋케가 명물인 로바타. 이즈미야 맞은편 강변.","rj":"かきのガンガン焼き・特大ホッケ","rk":"굴 깡통찜·특대 홋케","tags":["room","big","smk"],"pj":"個室あり（2名〜30名以上）","pk":"룸 있음(2명~30명 이상)","nj":"営業時間は情報源により差あり（平日〜23:30の記載も）。食事で提携駐車場2時間無料。","nk":"영업시간은 정보원마다 차이(평일 ~23:30이라는 기재도). 식사 시 제휴 주차장 2시간 무료.","src":[["食べログ","https://tabelog.com/hokkaido/A0112/A011201/1009505/"],["旅色","https://tabiiro.jp/gourmet/s/303053-kushiro-toraya/"]],"lat":42.982146,"lng":144.38676},{"n":27,"name":"くし炉 あぶり家","kana":"くしろ あぶりや","ko":"구시로 아부리야","g":"robata","g2":["izakaya"],"gj":"炉端居酒屋","gk":"로바타 이자카야","meal":"D","area":"B","addr":"釧路市末広町5-6","tel":"0154-22-7777","m":755,"h":[["0123456","16:30","23:00"]],"lo":"L.O. 22:30","cx":["none"],"bd":"¥4,000〜7,999","dj":"備長炭で炙る炉端居酒屋。干物や貝を自分で炙る楽しみもある。","dk":"비장탄으로 굽는 로바타 이자카야. 건어물이나 조개를 직접 구워 보는 재미도 있다.","rj":"厚岸産の牡蠣・黒鱧の蒲焼き","rk":"앗케시산 굴·검은 갯장어 구이","tags":["room","big","nosmk"],"pj":"個室あり（2・4・6名）","pk":"룸 있음(2·4·6명)","nj":"個室・宴会場あり。喫煙スペースあり。","nk":"룸·연회장 있음. 흡연 공간 있음.","src":[["食べログ","https://tabelog.com/hokkaido/A0112/A011201/1008565/"]],"lat":42.984146,"lng":144.386183},{"n":28,"name":"さかまる","kana":"さかまる","ko":"사카마루","g":"robata","gj":"炉ばた焼き","gk":"로바타야키","meal":"D","area":"B","addr":"釧路市栄町4-2","tel":"0154-25-1530","m":845,"h":[["123456","17:30","23:00"]],"lo":"L.O. 22:00","bd":"¥4,000〜5,999","dj":"旧「炉ばた八」。炉端焼きに加え、おでんや洋風のつまみもそろう。","dk":"옛 이름 '로바타 하치'. 로바타야키에 오뎅과 양식 안주까지 갖췄다.","rj":"つぶ焼き・おでん","rk":"쓰부야키·오뎅","tags":["room","big","part"],"pj":"個室・座敷（2名〜30名以上）","pk":"룸·좌식석(2명~30명 이상)","nj":"月曜が祝日の場合は日曜も営業。座敷・個室あり。加熱式たばこのみ可。","nk":"월요일이 공휴일이면 일요일도 영업. 좌식석·룸 있음. 전자담배만 가능.","src":[["食べログ","https://tabelog.com/hokkaido/A0112/A011201/1058923/"]],"lat":42.98371,"lng":144.387992},{"n":29,"name":"あけぼの","kana":"あけぼの","ko":"아케보노","g":"robata","g2":["izakaya"],"gj":"炉端居酒屋・寿司","gk":"로바타 이자카야·스시","meal":"D","area":"B","addr":"釧路市末広町2-12","tel":"0154-65-5114","m":927,"h":[["0123456","17:00","23:00"]],"lo":"L.O. 22:30","cx":["irr"],"bd":"¥3,000〜4,999","dj":"コの字カウンターと炭火台のある炉端居酒屋。刺身や寿司、地鶏の炭火焼きもある。","dk":"ㄷ자 카운터와 숯불대가 있는 로바타 이자카야. 회와 스시, 토종닭 숯불구이도 있다.","rj":"地鶏の炭火新子焼・ザンギ","rk":"토종닭 숯불구이·잔기","tags":["room","big","part"],"pj":"2階に禁煙の個室（4・6・8名）","pk":"2층 금연 룸(4·6·8명)","nj":"1階は喫煙可、2階は禁煙の個室。","nk":"1층은 흡연 가능, 2층은 금연 룸.","src":[["食べログ","https://tabelog.com/hokkaido/A0112/A011201/1044684/"]],"lat":42.98279,"lng":144.387089},{"n":30,"name":"海鮮炉端 釧路っ子","kana":"くしろっこ","ko":"가이센 로바타 구시롯코","g":"robata","g2":["izakaya"],"gj":"海鮮炉端","gk":"해산물 로바타","meal":"D","area":"B","addr":"釧路市栄町4-1","tel":"0154-64-1306","m":857,"h":[["0123456","17:00","24:00"]],"cx":["none"],"bd":"¥3,000〜3,999","dj":"ザンギ・カキ・ホッケ・つぶ焼など北海道名物が幅広い海鮮炉端。深夜0時まで開いている。","dk":"잔기·굴·홋케·쓰부야키 등 홋카이도 명물이 다양한 해산물 로바타. 밤 12시까지 연다.","rj":"皮タレ串・ザンギ","rk":"닭껍질 꼬치·잔기","tags":["big","smk","nomi"],"pj":"飲み放題付き「釧路っ子コース」¥5,500（4〜40名）／貸切20〜50名","pk":"노미호다이 포함 '구시롯코 코스' ¥5,500(4~40명) / 대관 20~50명","nj":"貸切は20〜50名で可。掘りごたつ席あり。","nk":"대관은 20~50명 가능. 호리고타쓰석 있음.","src":[["食べログ","https://tabelog.com/hokkaido/A0112/A011201/1064014/"]],"lat":42.9846,"lng":144.388402},{"n":31,"name":"炉ばた居酒屋 はたご家","kana":"はたごや","ko":"로바타 이자카야 하타고야","g":"robata","g2":["izakaya"],"gj":"炉ばた居酒屋","gk":"로바타 이자카야","meal":"D","area":"B","addr":"釧路市栄町4-2","mc":860,"h":[["0123456","17:30","23:00"]],"lo":"L.O. 22:30","cx":["none"],"bd":"約¥3,500","dj":"旅籠（はたご）をイメージした180席の炉ばた居酒屋。釧路産ししゃもが看板。","dk":"옛 여관(하타고)을 모티브로 한 180석 로바타 이자카야. 구시로산 시샤모가 간판 메뉴.","rj":"釧路産ししゃも・つぶ焼き","rk":"구시로산 시샤모·쓰부야키","tags":["room","big","smk","nomi"],"pj":"180席・半個室あり","pk":"180석·반개별실 있음","nj":"半個室あり。全席喫煙可。電話番号はホットペッパーで確認。","nk":"반개별실 있음. 전석 흡연 가능. 전화번호는 핫페퍼에서 확인.","src":[["ホットペッパー","https://www.hotpepper.jp/strJ000261543/"]],"lat":42.984103,"lng":144.387331},{"n":32,"name":"八千代本店","kana":"やちよ","ko":"야치요 본점","g":"sushi","g2":["izakaya"],"gj":"寿司割烹","gk":"스시 갓포","meal":"D","area":"B","addr":"釧路市末広町3-5","tel":"0154-22-0218","m":902,"h":[["123456","17:00","22:00"]],"lo":"L.O. 21:30","bd":"¥6,000〜9,999","dj":"大正15年創業の寿司割烹。地元の魚介や毛ガニの料理。2・3階は個室で会食・接待向き。","dk":"1926년 창업한 스시 갓포. 지역 해산물과 털게 요리. 2·3층은 룸이라 회식·접대에 좋다.","rj":"おまかせ寿司・毛ガニ","rk":"오마카세 스시·털게","tags":["room","big","nosmk","nomi"],"pj":"2・3階に個室（個室料あり）／飲み放題メニューあり","pk":"2·3층 룸(룸 요금 별도) / 노미호다이 메뉴 있음","nj":"月曜が祝日の場合は日曜営業。個室は別料金。金・土は料理L.O.が早まる。","nk":"월요일이 공휴일이면 일요일 영업. 룸은 별도 요금. 금·토는 요리 L.O.가 앞당겨진다.","src":[["一休","https://restaurant.ikyu.com/155408/photos"],["ぐるなび","https://gurunavi.com/ja/h868500/rev/rst"],["ぐるなび","https://r.gnavi.co.jp/chewkuy30000/"]],"lat":42.983502,"lng":144.386074},{"n":33,"name":"鮨政","kana":"すしまさ","ko":"스시마사","g":"sushi","gj":"寿司","gk":"스시","meal":"D","area":"B","addr":"釧路市栄町4-1","tel":"0154-22-4330","m":864,"h":[["123456","17:00","26:00"]],"bd":"¥4,000〜4,999","dj":"栄町で深夜2時まで営業する寿司店。","dk":"사카에초에서 새벽 2시까지 영업하는 스시집.","rj":"握り","rk":"니기리 스시","tags":["room"],"nj":"個室あり。駐車場なし。","nk":"룸 있음. 주차장 없음.","src":[["食べログ","https://tabelog.com/hokkaido/A0112/A011201/1021185/"]],"lat":42.983938,"lng":144.388768},{"n":34,"name":"ふく亭 釧路本店","kana":"ふくてい","ko":"후쿠테이 구시로 본점","g":"sushi","g2":["izakaya"],"gj":"寿司・海鮮","gk":"스시·해산물","meal":"D","area":"B","addr":"釧路市栄町4-2","tel":"0154-24-8744","m":857,"h":[["123456","17:00","22:30"]],"cx":["hol"],"bd":"¥4,000〜4,999","dj":"寿司と海鮮の和食ダイニング。2名から使える個室があり、宴会にも対応。","dk":"스시와 해산물 일식 다이닝. 2인부터 쓸 수 있는 룸이 있어 회식에도 대응.","rj":"寿司・刺身","rk":"스시·회","tags":["room","big","nosmk","nomi"],"pj":"100分飲み放題 ¥1,800・コース5種／個室は2名から","pk":"100분 노미호다이 ¥1,800·코스 5종 / 룸은 2명부터","nj":"日曜が祝前日の場合は営業。","nk":"일요일이 공휴일 전날이면 영업.","src":[["食べログ","https://tabelog.com/hokkaido/A0112/A011201/1009658/"],["ホットペッパー","https://www.hotpepper.jp/strJ000100159/"]],"lat":42.984704,"lng":144.387446},{"n":35,"name":"八喜寿司","kana":"はっきずし","ko":"핫키즈시","g":"sushi","gj":"寿司","gk":"스시","meal":"D","area":"B","addr":"釧路市栄町4-9 第16エーワンビル1F","mc":940,"h":[["123456","17:30","23:00"]],"dj":"日本料理出身の職人が握る寿司店。1貫ずつ値段が示されていて頼みやすい。","dk":"일본요리 출신 장인이 쥐는 스시집. 한 점씩 가격이 표시돼 있어 주문하기 쉽다.","rj":"1貫ずつ頼める握り","rk":"한 점씩 주문하는 니기리","nj":"日曜定休。電話番号はホットペッパーで確認。","nk":"일요일 휴무. 전화번호는 핫페퍼에서 확인.","src":[["ホットペッパー","https://www.hotpepper.jp/strJ003693056/"],["旅色","https://tabiiro.jp/gourmet/s/313674-kushiro-hakkisushi/"]],"lat":42.983434,"lng":144.387688},{"n":36,"name":"居酒屋 大ちゃん","kana":"だいちゃん","ko":"이자카야 다이짱","g":"izakaya","gj":"居酒屋・海鮮","gk":"이자카야·해산물","meal":"D","area":"A","addr":"釧路市若松町1-31","tel":"0154-25-7725","m":114,"h":[["123456","18:00","23:00"]],"lo":"料理L.O. 21:30","lok":"요리 L.O. 21:30","bd":"¥3,000〜3,999","dj":"駅北口から歩いてすぐの居酒屋。海鮮とザンギ、小上がり席がある。","dk":"역 북쪽 출구에서 바로인 이자카야. 해산물과 잔기, 좌식석이 있다.","rj":"刺身・ザンギ","rk":"회·잔기","tags":["smk","solo"],"pj":"貸切可（25席）","pk":"대관 가능(25석)","nj":"振替休日の月曜も休み。営業時間は前後することあり。","nk":"대체공휴일인 월요일도 휴무. 영업시간은 다소 바뀔 수 있음.","src":[["食べログ","https://tabelog.com/hokkaido/A0112/A011201/1009888/"]],"lat":42.99165,"lng":144.38245},{"n":37,"name":"ラーメンたかはし","kana":"たかはし","ko":"라멘 다카하시","g":"ramen","gj":"ラーメン（深夜）","gk":"라멘(심야)","meal":"D","area":"B","addr":"釧路市栄町3-2 ニュー栄町銀座1F","tel":"0154-22-4348","m":906,"h":[["23456","18:00","25:00"]],"bd":"¥1,000〜1,999","dj":"栄町で深夜1時まで開いているラーメン店。飲んだ後の〆に。","dk":"사카에초에서 새벽 1시까지 여는 라멘집. 술자리 마무리로.","rj":"〆のラーメン","rk":"마무리 라멘","tags":["smk"],"nj":"日曜・月曜休。","nk":"일요일·월요일 휴무.","src":[["食べログ","https://tabelog.com/hokkaido/A0112/A011201/1012023/"]],"lat":42.98335,"lng":144.388158},{"n":38,"name":"BISTRO TAKKE","kana":"びすとろ たっけ","ko":"비스트로 탓케","g":"izakaya","gj":"ビストロ","gk":"비스트로","meal":"D","area":"A","addr":"釧路市北大通5-4 まちなか横丁2F","tel":"080-1867-0153","mc":760,"h":[["2345","18:00","23:00"],["06","17:00","23:00"]],"lo":"L.O. 22:30","bd":"¥5,000〜5,999","dj":"道東の食材を使うビストロ。グラスワインと上富良野ポークのスペアリブなど。","dk":"홋카이도 동부 식재료를 쓰는 비스트로. 글라스 와인과 가미후라노 포크 스페어립 등.","rj":"上富良野ポークのスペアリブ","rk":"가미후라노 포크 스페어립","tags":["nosmk","res"],"nj":"20席のため予約推奨。祝日は17:00から。","nk":"20석이라 예약 추천. 공휴일은 17:00부터.","src":[["旅色","https://tabiiro.jp/gourmet/s/313177-kushiro-bistro-takke/"],["食べログ（ビストロ一覧）","https://ssl.tabelog.com/en/hokkaido/A0112/A011201/rstLst/cond30-05-00/bistro"]],"lat":42.984166,"lng":144.384504},{"n":39,"name":"鳥善","kana":"とりよし","ko":"도리요시","g":"local","g2":["izakaya"],"gj":"ザンギ","gk":"잔기","meal":"D","area":"B","addr":"釧路市栄町2-15 サンプラザビル1F","tel":"0154-22-8472","m":972,"h":[["0123456","17:00","22:00"]],"cx":["unk"],"chk":true,"bd":"¥1,000〜1,999","dj":"カウンター5席のザンギの店。1〜2人向け。","dk":"카운터 5석의 잔기 가게. 1~2명에게 적합.","rj":"ザンギ","rk":"잔기","tags":["smk"],"nj":"定休日の記載なし（要確認）。久寿里橋の近く。","nk":"휴무일 기재 없음(확인 필요). 구스리바시 다리 근처.","src":[["食べログ","https://tabelog.com/hokkaido/A0112/A011201/1011322/"]],"lat":42.98269,"lng":144.388667},{"n":40,"name":"じんぎすかん 華","kana":"はな","ko":"징기스칸 하나","g":"meat","g2":["izakaya"],"gj":"ジンギスカン","gk":"징기스칸(양고기)","meal":"D","area":"B","addr":"釧路市川上町3-1-1 第14エーワンビル2F","tel":"050-5872-2074","m":975,"h":[["123456","18:00","27:00"],["0","18:00","22:00"]],"chk":true,"bd":"¥5,000〜5,999","dj":"久寿里橋のたもとのジンギスカン専門店。最大40名まで対応し、深夜まで営業。","dk":"구스리바시 다리 옆 징기스칸 전문점. 최대 40명 단체 가능, 심야까지 영업.","rj":"ジンギスカン・〆のうどん","rk":"징기스칸·마무리 우동","tags":["big"],"pj":"最大40名（着席）","pk":"최대 40명(착석)","nj":"営業時間はホットペッパー掲載値（食べログには記載なし）。","nk":"영업시간은 핫페퍼 게재값(타베로그에는 미기재).","src":[["食べログ","https://ssl.tabelog.com/en/hokkaido/A0112/A011201/1066503/table/"],["NAVITIME（ホットペッパー掲載情報）","https://www.navitime.co.jp/category/0307/01206/"]],"lat":42.983696,"lng":144.389808},{"n":41,"name":"日米","kana":"にちべい","ko":"니치베이","g":"izakaya","g2":["robata"],"gj":"居酒屋・炉端・牡蠣","gk":"이자카야·로바타·굴","meal":"D","area":"B","addr":"釧路市末広町2-9","tel":"0154-22-5004","m":933,"h":[["123456","17:00","23:00"]],"bd":"¥3,000〜4,999","dj":"牡蠣と炉端焼きが看板の居酒屋。小上がり席があり、20〜50名の貸切にも対応。","dk":"굴과 로바타야키가 간판인 이자카야. 좌식석이 있고 20~50명 대관도 가능.","rj":"牡蠣・炉端焼き","rk":"굴·로바타야키","tags":["big","part","nomi"],"pj":"飲み放題付きコース ¥2,500〜／貸切20〜50名","pk":"노미호다이 포함 코스 ¥2,500~ / 대관 20~50명","nj":"月曜が祝日の場合は月曜休・日曜営業。","nk":"월요일이 공휴일이면 월요일 휴무·일요일 영업.","src":[["食べログ","https://tabelog.com/hokkaido/A0112/A011201/1047488/"],["食べログまとめ","https://tabelog.com/matome/32194/"]],"lat":42.982441,"lng":144.385955},{"n":42,"name":"炙り居酒屋 てんまや","kana":"てんまや","ko":"아부리 이자카야 덴마야","g":"izakaya","gj":"炙り・串焼き居酒屋","gk":"숯불구이·꼬치 이자카야","meal":"D","area":"B","addr":"釧路市栄町5-2-2","mc":830,"h":[["123456","18:00","23:00"]],"lo":"L.O. 22:30","cx":["hol"],"bd":"約¥4,500","dj":"炭火で炙る魚介と串物の居酒屋。厚岸のブランド牡蠣「マルえもん」を生・蒸し・焼きで味わえる。","dk":"숯불에 굽는 해산물과 꼬치의 이자카야. 앗케시 브랜드 굴 '마루에몬'을 생·찜·구이로 맛볼 수 있다.","rj":"マルえもん牡蠣・炭火の串物","rk":"마루에몬 굴·숯불 꼬치","tags":["smk","res","nomi"],"pj":"てんまやコース ¥5,500（90分飲み放題付き）／貸切15〜21名","pk":"덴마야 코스 ¥5,500(90분 노미호다이 포함) / 대관 15~21명","nj":"21席の小さな店。全席喫煙可。電話番号はホットペッパーで確認。","nk":"21석의 작은 가게. 전석 흡연 가능. 전화번호는 핫페퍼에서 확인.","src":[["ホットペッパー","https://www.hotpepper.jp/strJ004469028"]],"lat":42.984667,"lng":144.387928},{"n":43,"name":"炭火焼き酒場 華蔵","ko":"숯불구이 주점 華蔵","g":"izakaya","gj":"炭火焼き酒場","gk":"숯불구이 주점","meal":"D","area":"B","addr":"釧路市末広町3-4-2 第13エーワンビル1F","mc":950,"h":[["1234","18:00","22:30"],["56","18:00","23:00"]],"lo":"L.O. 22:00／22:30","cx":["mon3"],"bd":"¥4,000〜5,000","dj":"炭火焼きの串と道産肉が中心の落ち着いた酒場。飲み放題付きコースで宴会にも使える。","dk":"숯불 꼬치와 홋카이도산 고기 중심의 차분한 주점. 노미호다이 코스로 회식에도 좋다.","rj":"北海道産牛ヒレの炭火焼き","rk":"홋카이도산 소 안심 숯불구이","tags":["big","part","nomi"],"pj":"華コース ¥5,500（120分飲み放題付き）／宴会 最大30名","pk":"하나 코스 ¥5,500(120분 노미호다이 포함) / 연회 최대 30명","nj":"祝前日は22:30、祝日は23:00まで。電話番号はホットペッパーで確認。","nk":"공휴일 전날은 22:30, 공휴일은 23:00까지. 전화번호는 핫페퍼에서 확인.","src":[["ホットペッパー","https://www.hotpepper.jp/strJ003433101/"]],"lat":42.982921,"lng":144.386644},{"n":44,"name":"串揚げ処 和からずや","kana":"わからずや","ko":"구시아게도코로 와카라즈야","g":"izakaya","gj":"串揚げ","gk":"구시아게(꼬치 튀김)","meal":"D","area":"B","addr":"釧路市栄町4-1","tel":"0154-24-7667","mc":890,"h":[["123456","18:00","22:30"]],"lo":"L.O. 22:30（閉店時刻の記載なし）","lok":"L.O. 22:30(폐점 시각 미기재)","cx":["hol"],"dj":"串揚げの店。カウンターと小上がりがあり、1人前から頼める晩酌セットもある。","dk":"구시아게(꼬치 튀김) 가게. 카운터와 좌식석이 있고 1인분 반주 세트도 있다.","rj":"串揚げ・晩酌セット","rk":"구시아게·반주 세트","tags":["solo"],"pj":"1人前から頼める晩酌セットあり","pk":"1인분부터 주문하는 반주 세트 있음","nj":"金・土が祝日の場合は営業。","nk":"금·토가 공휴일이면 영업.","src":[["旅色","https://tabiiro.jp/gourmet/article/kushiro-gurume/"]],"lat":42.984554,"lng":144.388887},{"n":45,"name":"炭火焼 きら","kana":"きら","ko":"스미비야키 기라","g":"izakaya","gj":"炭火焼き居酒屋","gk":"숯불구이 이자카야","meal":"D","area":"B","addr":"釧路市栄町3-1 六本木センター1F","tel":"0154-23-9523","mc":910,"h":[["123456","18:00","25:00"]],"lo":"L.O. 0:30","dj":"路地裏の炭火焼き居酒屋。串焼きや刺身、カキ、ザンギなどメニューが幅広く、深夜1時まで営業。","dk":"골목 안 숯불구이 이자카야. 꼬치·회·굴·잔기 등 메뉴가 다양하고 새벽 1시까지 영업.","rj":"炭火の串焼き・鍋コース","rk":"숯불 꼬치·전골 코스","tags":["room","nomi"],"pj":"鍋メインの飲み放題付き宴会コース（4名〜）／5名以上で個室","pk":"전골 중심 노미호다이 연회 코스(4명~) / 5명 이상 룸","nj":"日・月が連休の場合は月曜休。","nk":"일·월 연휴일 때는 월요일 휴무.","src":[["旅色","https://tabiiro.jp/gourmet/article/kushiro-gurume/"],["旅色（店舗ページ）","https://tabiiro.jp/gourmet/s/307141-kushiro-sumibiyaki_kira/"]],"lat":42.983988,"lng":144.388296},{"n":46,"name":"和食 直","ko":"일식 直","g":"izakaya","gj":"和食（コース）","gk":"일식(코스)","meal":"D","area":"B","addr":"釧路市末広町2-9","tel":"090-1649-8035","mc":1040,"h":[["123456","18:00","23:00"]],"dj":"天ぷら・寿司・刺身などを9〜10品のコースで味わえる和食店。","dk":"튀김·스시·회 등을 9~10품 코스로 즐기는 일식집.","rj":"おまかせコース","rk":"코스 요리","tags":["res"],"pj":"天ぷら・寿司・刺身などのコース（9〜10品）","pk":"튀김·스시·회 등 코스(9~10품)","nj":"日曜定休。席数・予算の記載なし。","nk":"일요일 휴무. 좌석 수·예산 기재 없음.","src":[["旅色","https://tabiiro.jp/gourmet/article/kushiro-gurume/"]],"lat":42.982314,"lng":144.387305},{"n":47,"name":"たこ焼き居酒屋 零","ko":"다코야키 이자카야 零","g":"izakaya","gj":"たこ焼き居酒屋","gk":"다코야키 이자카야","meal":"D","area":"B","addr":"釧路市栄町4-1 栄町中央センター1F","tel":"090-5122-3116","mc":820,"h":[["1234","17:00","26:00"],["56","17:00","27:00"],["0","17:00","22:00"]],"lo":"L.O. 閉店30分前","lok":"L.O. 폐점 30분 전","cx":["irr"],"dj":"たこ焼きをつまみに飲めるカウンター中心の居酒屋。深夜2〜3時まで開いている。","dk":"다코야키를 안주로 마시는 카운터 중심 이자카야. 새벽 2~3시까지 연다.","rj":"たこ焼き","rk":"다코야키","tags":["solo"],"nj":"金・土・祝前日は翌3:00まで、日曜は22:00まで。","nk":"금·토·공휴일 전날은 다음 날 3:00까지, 일요일은 22:00까지.","src":[["旅色","https://tabiiro.jp/gourmet/article/kushiro-gurume/"]],"lat":42.984404,"lng":144.387063},{"n":48,"name":"釧路港","kana":"くしろこう","ko":"구시로코","g":"izakaya","g2":["sushi"],"gj":"海鮮居酒屋（昼は定食）","gk":"해산물 이자카야(점심 정식)","meal":"LD","area":"B","addr":"釧路市末広町2-26 末広館ビル2F","tel":"0154-64-6422","mc":930,"h":[["0123456","11:00","15:00"],["0123456","16:30","22:30"]],"lo":"L.O. 14:30／21:30","cx":["none"],"bl":"約¥1,500","bd":"約¥4,000","dj":"釧路の海鮮と鉄板ジンギスカンの居酒屋。昼は定食、夜は飲み放題付きコースがある。","dk":"구시로 해산물과 철판 징기스칸의 이자카야. 점심엔 정식, 저녁엔 노미호다이 코스.","rj":"いくら丼・鉄板ジンギスカン","rk":"이쿠라동·철판 징기스칸","tags":["nosmk","nomi"],"pj":"飲み放題付きコース ¥6,000〜8,000（生ビール込み）","pk":"노미호다이 포함 코스 ¥6,000~8,000(생맥주 포함)","nj":"店内全面禁煙。ランチは1ドリンク付きの定食。河畔駐車場は90分無料。","nk":"매장 전면 금연. 점심은 음료 1잔 포함 정식. 강변 주차장 90분 무료.","src":[["ぐるなび","https://r.gnavi.co.jp/dpfh4ucv0000/"]],"lat":42.982965,"lng":144.386172},{"n":49,"name":"いろはにほへと 幣舞橋店","kana":"いろはにほへと","ko":"이로하니호헤토 누사마이바시점","g":"izakaya","gj":"居酒屋（チェーン）","gk":"이자카야(체인)","meal":"D","area":"B","addr":"釧路市末広町2-1-1 浪漫座ビル1F","tel":"050-5488-4973","mc":1030,"h":[["01234","16:00","23:00"],["56","16:00","24:00"]],"lo":"L.O. 22:30／23:30","cx":["none"],"bd":"約¥2,500","dj":"幣舞橋近くの大型チェーン居酒屋。156席で、大人数の宴会や個室に対応。","dk":"누사마이바시 근처 대형 체인 이자카야. 156석으로 단체 연회와 룸에 대응.","rj":"鉄板焼きコース・寿司","rk":"철판구이 코스·스시","tags":["room","big","nosmk","nomi"],"pj":"飲み放題付きコース ¥3,200〜6,000／宴会 最大64名・個室あり","pk":"노미호다이 포함 코스 ¥3,200~6,000 / 연회 최대 64명·룸 있음","nj":"店内禁煙（喫煙室あり）。祝日は23:00、祝前日は24:00まで。","nk":"매장 금연(흡연실 있음). 공휴일은 23:00, 공휴일 전날은 24:00까지.","src":[["ぐるなび","https://r.gnavi.co.jp/krztn4uj0000/"]],"lat":42.98205,"lng":144.386288},{"n":50,"name":"おでん 炉端 釜飯 笑店 釧路店","ko":"오뎅·로바타·가마메시 笑店 구시로점","g":"izakaya","g2":["robata"],"gj":"おでん・炉端・釜飯","gk":"오뎅·로바타·가마메시","meal":"LD","area":"B","addr":"釧路市末広町4-8-1 セントラルビル2F","tel":"070-5147-2375","mc":850,"h":[["12345","17:00","24:00"],["06","12:00","24:00"]],"lo":"L.O. 23:00（土日祝 22:30）","lok":"L.O. 23:00(주말·공휴일 22:30)","cx":["irr"],"bd":"約¥3,500","dj":"おでん・炉端・釜飯の和食居酒屋。おでん食べ放題付きのコースが名物で、土日祝は昼12時から開く。","dk":"오뎅·로바타·가마메시 일식 이자카야. 오뎅 무한리필 코스가 명물이고 주말·공휴일은 낮 12시부터 연다.","rj":"おでん食べ放題・釜飯","rk":"오뎅 무한리필·가마메시","tags":["room","big","nomi"],"pj":"飲み放題付きコース ¥4,000〜6,500／2時間飲み放題のみ ¥1,980／宴会 最大80名","pk":"노미호다이 포함 코스 ¥4,000~6,500 / 2시간 노미호다이만 ¥1,980 / 연회 최대 80명","nj":"1/5〜1/7は休み。電子タバコのみ可。","nk":"1/5~1/7 휴무. 전자담배만 가능.","src":[["ぐるなび","https://r.gnavi.co.jp/ha8a000/"]],"lat":42.983849,"lng":144.38646},{"n":51,"name":"焼肉 外苑","kana":"がいえん","ko":"야키니쿠 가이엔","g":"meat","gj":"焼肉","gk":"야키니쿠","meal":"D","area":"B","addr":"釧路市栄町3-2","tel":"0154-24-3722","m":921,"h":[["23456","17:00","24:00"]],"lo":"L.O. 23:30","bd":"¥4,000〜4,999","dj":"昔ながらのガスロースターで焼く焼肉店。牛タンやサガリのほか、ミノ刺しもある。","dk":"옛날식 가스 로스터로 굽는 야키니쿠집. 우설과 사가리(횡격막 부위) 외에 미노(소 양) 회도 있다.","rj":"牛タン・サガリ・ミノ刺し","rk":"우설·사가리·미노(소 양) 회","nj":"社内メンバーのおすすめ店。カウンター5・テーブル8・小上がり12の計25席。個室・貸切なし。","nk":"사내 멤버 추천 가게. 카운터 5·테이블 8·좌식 12, 총 25석. 룸·대관 없음.","src":[["食べログ","https://tabelog.com/hokkaido/A0112/A011201/1007217/"]],"lat":42.983497,"lng":144.387221},{"n":52,"name":"酒房 福笑","kana":"ふくわらい","ko":"술집 후쿠와라이","g":"izakaya","gj":"居酒屋","gk":"이자카야","meal":"D","area":"B","addr":"釧路市川上町4-1","tel":"080-9322-0821","m":891,"h":[["123456","18:00","24:00"]],"bd":"¥2,000〜2,999","dj":"カウンター約10席とテーブルの小さな酒房。麻婆豆腐や豚ジンギスカンの唐揚げなど、一品料理で飲める。","dk":"카운터 약 10석과 테이블이 있는 작은 술집. 마파두부, 징기스칸 양념 돼지고기 튀김 같은 단품 요리로 한잔하기 좋다.","rj":"厚切りロースカツ（要予約）・麻婆豆腐・豚ジンギスカン唐揚げ","rk":"두툼한 로스카츠(예약 필요)·마파두부·징기스칸 양념 돼지 튀김","pj":"気まぐれ晩酌セット","pk":"그날그날 바뀌는 반주 세트","nj":"社内メンバーのおすすめ店（リストの表記は「福笑い」）。","nk":"사내 멤버 추천 가게(리스트 표기는 「福笑い」).","src":[["食べログ","https://tabelog.com/hokkaido/A0112/A011201/1062100/"]],"lat":42.984392,"lng":144.389814},{"n":53,"name":"居酒屋 まっつ","kana":"まっつ","ko":"이자카야 맛츠","g":"izakaya","gj":"居酒屋（深夜営業）","gk":"이자카야(심야 영업)","meal":"D","area":"B","addr":"釧路市末広町4-9-1 サンセットビル1F","tel":"0154-64-5447","m":798,"h":[["1234","22:00","30:00"],["56","18:00","30:00"]],"chk":true,"bd":"¥3,000〜3,999","dj":"夜10時から朝6時まで開く深夜型の居酒屋（金・土は18時から）。串焼きやエビマヨのほか、〆のラーメンもある。","dk":"밤 10시부터 아침 6시까지 여는 심야형 이자카야(금·토는 18시부터). 꼬치구이, 새우 마요 외에 마무리 라멘도 있다.","rj":"串焼き・エビマヨ・みそラーメン（¥1,000）","rk":"꼬치구이·새우 마요·된장 라멘(¥1,000)","nj":"社内メンバーのおすすめ店。リストの「居酒屋 まつ」は、店名が近いこの店と判断した（要確認）。","nk":"사내 멤버 추천 가게. 리스트의 「居酒屋 まつ」는 이름이 비슷한 이 가게로 판단함(확인 필요).","src":[["食べログ","https://tabelog.com/hokkaido/A0112/A011201/1075057/"]],"lat":42.983848,"lng":144.385918},{"n":54,"name":"笑楽","kana":"しょうらく","ko":"쇼라쿠","g":"izakaya","g2":["sushi"],"gj":"寿司・居酒屋","gk":"스시·이자카야","meal":"D","area":"B","addr":"釧路市川上町5-1 5丁目ビル1F","tel":"0154-65-5487","m":822,"h":[["0123456","18:00","22:00"]],"lo":"L.O. 21:30","bd":"¥3,000〜3,999","dj":"寿司も出す居酒屋。鯨や白子ポン酢などの肴があり、軽く飲めるちょい飲みセットもある。","dk":"스시도 내는 이자카야. 고래고기, 시라코 폰즈 같은 안주가 있고 가볍게 마실 수 있는 세트도 있다.","rj":"鯨・白子ポン酢・寿司","rk":"고래고기·시라코(이리) 폰즈·스시","pj":"ちょい飲みセット ¥1,280","pk":"가볍게 한잔 세트 ¥1,280","nj":"社内メンバーのおすすめ店。リストの「居酒屋 しょう楽」は、読み（しょうらく）が同じこの店と判断した。カード可。","nk":"사내 멤버 추천 가게. 리스트의 「居酒屋 しょう楽」는 읽는 법(쇼라쿠)이 같은 이 가게로 판단함. 카드 가능.","src":[["食べログ","https://tabelog.com/hokkaido/A0112/A011201/1047042/"]],"lat":42.984918,"lng":144.389359},{"n":55,"name":"デミナミ","kana":"でみなみ","ko":"데미나미","g":"izakaya","gj":"ワインバー・創作イタリアン","gk":"와인 바·창작 이탈리안","meal":"D","area":"B","addr":"釧路市栄町4-11-11","tel":"090-6997-7934","m":836,"h":[["0123456","18:00","23:00"]],"cx":["unk"],"chk":true,"dj":"赤ちょうちん横丁から栄町に移ったワインバー。創作イタリアンの料理とワインを楽しめる。","dk":"아카초친 요코초에서 사카에초로 옮긴 와인 바. 창작 이탈리안 요리와 와인을 즐길 수 있다.","rj":"海老と十勝マッシュルームのアメリケーヌ・前菜盛り合わせ・パエリア","rk":"새우와 도카치 양송이 아메리켄 소스·전채 모둠·파에야","tags":["nosmk"],"pj":"コース ¥3,900（口コミの記載）／貸切可","pk":"코스 ¥3,900(리뷰 기재)/대관 가능","nj":"社内メンバーのおすすめ店。定休日の記載なし（以前の紹介記事では月曜休）。カード・QR決済可。駐車場なし。","nk":"사내 멤버 추천 가게. 휴무일 기재 없음(예전 소개 글에는 월요일 휴무). 카드·QR 결제 가능. 주차장 없음.","src":[["食べログ","https://tabelog.com/hokkaido/A0112/A011201/1072151/"]],"lat":42.983335,"lng":144.388633},{"n":56,"name":"鳥政 本店","kana":"とりまさ","ko":"도리마사 본점","g":"izakaya","g2":["local"],"gj":"焼き鳥・居酒屋","gk":"야키토리·이자카야","meal":"D","area":"B","addr":"釧路市栄町3-2","tel":"0154-24-4675","m":906,"h":[["123456","18:00","24:00"]],"bd":"¥6,000〜7,999","dj":"1975年（昭和50年）創業の焼き鳥・居酒屋。先代が考案したさんまんまが名物で、お通しが豪華なことでも知られる。","dk":"1975년 창업한 야키토리·이자카야. 선대가 고안한 구시로 명물 '산만마'로 유명하고, 오토시(기본 안주)가 푸짐하기로도 알려져 있다.","rj":"さんまんま・うにわさ・焼き鳥","rk":"산만마·우니와사(성게 와사비)·야키토리","tags":["smk"],"nj":"社内メンバーのおすすめ店。全席喫煙可。個室・貸切なし。","nk":"사내 멤버 추천 가게. 전석 흡연 가능. 룸·대관 없음.","src":[["食べログ","https://tabelog.com/hokkaido/A0112/A011201/1011330/"]],"lat":42.983208,"lng":144.389091},{"n":57,"name":"リンツ食堂","kana":"りんつしょくどう","ko":"린츠 식당","g":"light","gj":"定食（ワンコインランチ）","gk":"정식(원코인 런치)","meal":"L","area":"A","addr":"釧路市北大通6-2","tel":"0154-65-5807","m":636,"h":[["12345","11:00","14:00"]],"lo":"L.O. 13:30","cx":["hol"],"bl":"〜¥999","dj":"平日の昼だけ開く食堂。おかず6品のワンコイン（¥500）ランチプレートが名物。","dk":"평일 점심에만 여는 식당. 반찬 6가지가 담긴 원코인(¥500) 런치 플레이트가 명물.","rj":"ワンコインランチ（6品のプレート ¥500）","rk":"원코인 런치(6가지 반찬 플레이트 ¥500)","tags":["nosmk","nores"],"nj":"社内メンバーのおすすめ店（ランチのみ）。17歳以下は入店不可、店内での携帯電話の使用は禁止。コーヒーは+¥100。近くに有料駐車場。","nk":"사내 멤버 추천 가게(점심만). 17세 이하 입장 불가, 가게 안 휴대전화 사용 금지. 커피는 +¥100. 근처에 유료 주차장.","src":[["食べログ","https://tabelog.com/hokkaido/A0112/A011201/1077105/"]],"lat":42.984785,"lng":144.384537},{"n":58,"name":"neuk.cafe","ko":"neuk.cafe","g":"light","gj":"カフェ・洋食ランチ","gk":"카페·양식 런치","meal":"L","area":"B","addr":"釧路市錦町4-4-1 BASE9内","m":807,"h":[["012456","11:00","17:00"]],"lo":"L.O. 14:30／16:30","lok":"L.O. 14:30/16:30","bl":"¥1,000〜2,999","dj":"2024年9月にBASE9内に開いたカフェ。煮込みハンバーグやチキンのレモンクリームソテーなどのランチがあり、パンの食べ放題もある。","dk":"2024년 9월 BASE9 안에 문을 연 카페. 조림 함박스테이크, 치킨 레몬 크림 소테 같은 런치가 있고 빵 무한 리필도 있다.","rj":"煮込みハンバーグプレート・チキンのレモンクリームソテー・ミニパフェ","rk":"조림 함박스테이크 플레이트·치킨 레몬 크림 소테·미니 파르페","tags":["park"],"nj":"社内メンバーのおすすめ店（リストの表記は「nekucafe」）。予約はInstagramのDMか店頭で。PayPay不可。","nk":"사내 멤버 추천 가게(리스트 표기는 「nekucafe」). 예약은 인스타그램 DM이나 가게에서. PayPay 불가.","src":[["食べログ","https://tabelog.com/hokkaido/A0112/A011201/1079474/"]],"lat":42.983233,"lng":144.3827},{"n":59,"name":"彌榮 yasaka","kana":"やさか","ko":"수프 카레 야사카","g":"light","gj":"スープカレー","gk":"수프 카레","meal":"LD","area":"A","addr":"釧路市北大通6-2 ラフェスタ2F","m":635,"h":[["0123456","11:30","14:00"],["0123456","17:00","26:00"]],"cx":["irr"],"bl":"¥1,000〜1,999","bd":"¥1,000〜1,999","dj":"2026年5月に開いたスープカレーの店。夜は深夜2時まで開いていて、飲んだ後の〆にも使える。","dk":"2026년 5월에 문을 연 수프 카레 가게. 밤에는 새벽 2시까지 열어서 술자리 마무리로도 좋다.","rj":"角煮スープカレー（¥1,600）・海老とホタテ・チキン","rk":"돼지고기 조림 수프 카레(¥1,600)·새우와 가리비·치킨","nj":"社内メンバーのおすすめ店（リストの表記は「スープカレー弥栄」）。カード不可、駐車場なし。電話番号の掲載なし。","nk":"사내 멤버 추천 가게(리스트 표기는 「スープカレー弥栄」). 카드 불가, 주차장 없음. 전화번호 미기재.","src":[["食べログ","https://tabelog.com/hokkaido/A0112/A011201/1084759/"]],"lat":42.98497,"lng":144.384034},{"n":60,"name":"釧カツ ちゃいろ","kana":"ちゃいろ","ko":"센카츠 차이로","g":"izakaya","gj":"串カツ","gk":"쿠시카츠(꼬치 튀김)","meal":"LD","area":"B","addr":"釧路市末広町3-3 HILLS ARCADIA 1F","tel":"080-6459-2334","mc":890,"h":[["0123456","11:00","14:00"],["0123456","18:00","28:00"]],"cx":["irr"],"chk":true,"dj":"道東の魚介を中心にした創作串カツの店。日替わりのおすすめがあり、昼は駅周辺、夜は末広の飲み屋街まで配達もしている。","dk":"홋카이도 동부 해산물 중심의 창작 쿠시카츠 가게. 그날의 추천 메뉴가 있고, 점심에는 역 주변, 밤에는 스에히로 술집 거리까지 배달도 한다.","rj":"道東の魚介の創作串カツ・日替わりのおすすめ","rk":"홋카이도 동부 해산물 창작 쿠시카츠·오늘의 추천","nj":"社内メンバーのおすすめ店（ランチ可）。公式サイトの営業時間は11:00〜14:00／18:00〜翌4:00（不定休）。一方、12月の告知では17:00〜翌1:00営業、12月の休みは11・19・23・31日。昼に店内で食べられるかは要確認。食べ放題・飲み放題は相談で対応。","nk":"사내 멤버 추천 가게(점심 가능). 공식 사이트의 영업시간은 11:00~14:00/18:00~다음 날 4:00(부정기 휴무). 한편 12월 공지에는 17:00~다음 날 1:00 영업, 12월 휴무일은 11·19·23·31일. 점심에 가게 안에서 먹을 수 있는지는 확인 필요. 무한 리필·노미호다이는 상담 후 대응.","src":[["公式サイト","https://kushikatsu-chairo.com/"]],"lat":42.983548,"lng":144.386722},{"n":61,"name":"焼肉ホルモン くしろ肉酒場 金ちゃん","kana":"きんちゃん","ko":"야키니쿠 호르몬 긴짱","g":"meat","gj":"焼肉・ホルモン（韓国料理も）","gk":"야키니쿠·호르몬(한국 요리도)","meal":"D","area":"B","addr":"釧路市末広町2-3 第15エーワンビルPremium 1F","tel":"050-8889-4443","m":962,"h":[["134","17:30","23:00"],["56","17:30","24:00"],["0","17:30","22:00"]],"lo":"L.O. 閉店30分前","lok":"L.O. 폐점 30분 전","bd":"¥3,000〜4,999","dj":"ホルモンと焼肉の肉酒場。盛岡冷麺やビビンバなどの韓国料理もある。半個室があり、大人数の貸切もできる。","dk":"호르몬과 야키니쿠를 파는 고기 주점. 모리오카 냉면, 비빔밥 같은 한국 요리도 있다. 반개별실이 있고 단체 대관도 가능.","rj":"金ちゃん盛り・赤ホルモン・サガリ・盛岡冷麺","rk":"긴짱 모둠·빨간 양념 호르몬·사가리·모리오카 냉면","tags":["room","big","nosmk","nomi"],"pj":"半個室（4〜12名）／貸切 20〜50名／60分飲み放題 ¥550","pk":"반개별실(4~12명)/대관 20~50명/60분 노미호다이 ¥550","nj":"社内メンバーのおすすめ店（リストの表記は「焼肉金ちゃん（韓国料理）」）。祝前日は翌0:00まで、祝日は22:00まで。全席禁煙（喫煙スペースあり）。","nk":"사내 멤버 추천 가게(리스트 표기는 「焼肉金ちゃん（韓国料理）」). 공휴일 전날은 다음 날 0:00까지, 공휴일은 22:00까지. 전석 금연(흡연 공간 있음).","src":[["食べログ","https://tabelog.com/hokkaido/A0112/A011201/1065983/"]],"lat":42.982772,"lng":144.387581},{"n":62,"name":"ポロネ","kana":"ぽろね","ko":"포로네","g":"light","g2":["local"],"gj":"洋食・イタリアン（泉屋の夜の店）","gk":"양식·이탈리안(이즈미야의 밤 가게)","meal":"D","area":"B","addr":"釧路市末広町2-28 レストラン泉屋 地下","tel":"0154-24-7747","m":950,"h":[["013456","17:00","22:00"]],"lo":"L.O. 21:30","bd":"¥2,000〜2,999","dj":"レストラン泉屋の地下にある夜の店。スパカツなど泉屋の料理に、ピザやイタリアンを合わせて飲める。","dk":"레스토랑 이즈미야 지하에 있는 저녁 가게. 스파카츠 같은 이즈미야 메뉴에 피자·이탈리안을 곁들여 마실 수 있다.","rj":"スパカツ・ピザ","rk":"스파카츠·피자","tags":["big","nosmk","nomi"],"pj":"単品飲み放題 ¥1,980","pk":"단품 노미호다이 ¥1,980","nj":"社内メンバーのおすすめ店。50席、完全禁煙。駐車場なし（近くに有料駐車場）。","nk":"사내 멤버 추천 가게. 50석, 완전 금연. 주차장 없음(근처에 유료 주차장).","src":[["食べログ","https://tabelog.com/hokkaido/A0112/A011201/1021233/"]],"lat":42.98279,"lng":144.385737},{"n":63,"name":"海鮮炉端 浜番屋","kana":"はまばんや","ko":"해산물 로바타 하마반야","g":"robata","gj":"炉端焼き（海鮮）","gk":"로바타야키(해산물)","meal":"D","area":"B","addr":"釧路市入舟3-6-1","tel":"0154-43-0114","mc":1230,"h":[["123456","17:30","22:00"],["0","17:30","21:00"]],"lo":"L.O. 閉店30分前","lok":"L.O. 폐점 30분 전","chk":true,"bd":"〜¥4,000","dj":"幣舞橋を渡った先、釧路川沿いの番屋風の店で営む炉端焼き。ホッケやカキ、ホタテ、花咲ガニを焼いて出してくれる。","dk":"누사마이 다리를 건너 구시로강 변, 어부 오두막 같은 가게에서 하는 로바타야키. 임연수어, 굴, 가리비, 하나사키 게를 구워서 내준다.","rj":"花咲ガニ・カキ・柳かれい・手羽ギョーザ","rk":"하나사키 게·굴·야나기 가자미·닭날개 교자","tags":["big","res"],"pj":"貸切 32名〜（全36席、個室なし）","pk":"대관 32명~(전체 36석, 룸 없음)","nj":"社内メンバーのおすすめ店。予約で満席になりやすい。1〜3月末は日曜休（ヒトサラ）、祝日休とする情報もある。カニは1杯単位。カード可。","nk":"사내 멤버 추천 가게. 예약으로 만석이 되기 쉽다. 1월~3월 말은 일요일 휴무(히토사라), 공휴일 휴무라는 정보도 있음. 게는 한 마리 단위. 카드 가능.","src":[["ヒトサラ","https://hitosara.com/0031046230/"],["AutoReserve","https://autoreserve.com/ja/restaurants/oibrUnTzjCcx1wvKLPZ4"],["Retty","https://retty.me/area/PRE01/ARE300/SUB30001/100001163240/"]],"lat":42.979738,"lng":144.381782},{"n":64,"name":"釧路倶楽部","kana":"くしろくらぶ","ko":"구시로 클럽","g":"light","gj":"洋食（パスタ・ピザ）","gk":"양식(파스타·피자)","meal":"LD","area":"B","addr":"釧路市大町1-1-11 2F","tel":"0154-65-7594","m":1144,"h":[["056","11:30","14:30"],["0156","17:00","21:30"]],"bl":"¥1,000〜1,999","bd":"¥6,000〜7,999","dj":"幣舞橋を渡った川沿いの洋食店。ビーフシチューやオニオングラタン、パスタ、ピザを川を眺めながら食べられる。","dk":"누사마이 다리를 건넌 강변의 양식당. 비프스튜, 어니언 그라탱, 파스타, 피자를 강을 바라보며 먹을 수 있다.","rj":"ビーフシチュー・オニオングラタン・アラビアータ（辛さ5段階）","rk":"비프스튜·어니언 그라탱·아라비아타(매운맛 5단계)","tags":["nosmk","park"],"pj":"貸切 〜20名","pk":"대관 ~20명","nj":"社内メンバーのおすすめ店。ランチは金〜日のみ。1階で靴を脱いで上がる。","nk":"사내 멤버 추천 가게. 점심은 금~일만. 1층에서 신발을 벗고 올라간다.","src":[["食べログ","https://tabelog.com/hokkaido/A0112/A011201/1056620/"]],"lat":42.980285,"lng":144.384481},{"n":65,"name":"ありばば","kana":"ありばば","ko":"알리바바","g":"izakaya","g2":["meat","sushi"],"gj":"焼肉・寿司・居酒屋","gk":"야키니쿠·스시·이자카야","meal":"D","area":"B","addr":"釧路市末広町3-8 クリスタルビル1F","tel":"0154-64-5523","m":886,"h":[["23456","18:00","28:00"],["0","18:00","23:00"]],"lo":"L.O. 3:30（日曜 22:00）","lok":"L.O. 3:30(일요일 22:00)","bd":"¥4,000〜4,999","dj":"焼肉と寿司、海鮮の一品がそろう居酒屋。火〜土は朝4時まで開いている。","dk":"야키니쿠와 스시, 해산물 단품 요리가 다 있는 이자카야. 화~토는 새벽 4시까지 연다.","rj":"海鮮チヂミ・ラムジンギスカン・花咲ガニ・寿司","rk":"해물 지짐·양고기 징기스칸·하나사키 게·스시","nj":"社内メンバーのおすすめ店。貸切可。","nk":"사내 멤버 추천 가게. 대관 가능.","src":[["食べログ","https://tabelog.com/hokkaido/A0112/A011201/1066419/"]],"lat":42.983202,"lng":144.385802},{"n":66,"name":"居酒屋 崎じい","kana":"さきじい","ko":"이자카야 사키지이","g":"izakaya","gj":"居酒屋","gk":"이자카야","meal":"D","area":"B","addr":"釧路市栄町2-3 KUSHIRO SUEHIRO BASE","tel":"0154-45-1081","m":1000,"h":[["0123456","18:00","27:00"]],"cx":["irr"],"bd":"¥2,000〜2,999","dj":"栄町の居酒屋。馬刺しや仙鳳趾の牡蠣から、自家製ラードのチャーハンなどの〆まで幅広い。","dk":"사카에초의 이자카야. 말고기 회, 센포시 굴부터 직접 만든 라드로 볶은 볶음밥 같은 마무리 메뉴까지 폭넓다.","rj":"馬刺し・仙鳳趾の牡蠣・自家製ラードのチャーハン・自家製えいひれ","rk":"말고기 회·센포시 굴·수제 라드 볶음밥·수제 가오리 지느러미","nj":"社内メンバーのおすすめ店（リストの表記は「さきじぃ」）。早く閉める日もある。個室・貸切なし。","nk":"사내 멤버 추천 가게(리스트 표기는 「さきじぃ」). 일찍 닫는 날도 있음. 룸·대관 없음.","src":[["食べログ","https://tabelog.com/hokkaido/A0112/A011201/1062947/"]],"lat":42.982779,"lng":144.388069},{"n":67,"name":"日の出寿司","kana":"ひのでずし","ko":"히노데 스시","g":"sushi","gj":"寿司（おまかせ）","gk":"스시(오마카세)","meal":"D","area":"B","addr":"釧路市川上町3-3-3","tel":"0154-22-1738","m":949,"h":[["123456","17:00","25:00"]],"bd":"¥2,000〜4,999","dj":"品書きのない、おまかせ握りの寿司店。シャリは炭火で炊いている。","dk":"메뉴판 없이 오마카세 니기리를 내는 스시집. 밥은 숯불로 짓는다.","rj":"おまかせ握り","rk":"오마카세 니기리","nj":"社内メンバーのおすすめ店。現金のみ。","nk":"사내 멤버 추천 가게. 현금만 가능.","src":[["食べログ","https://tabelog.com/hokkaido/A0112/A011201/1013723/"]],"lat":42.98389,"lng":144.389259},{"n":68,"name":"ちゃりんこ","kana":"ちゃりんこ","ko":"차린코","g":"izakaya","g2":["sushi"],"gj":"居酒屋（海鮮）","gk":"이자카야(해산물)","meal":"D","area":"B","addr":"釧路市栄町3-1","tel":"0154-24-9350","m":912,"h":[["0123456","17:30","22:30"]],"cx":["irr"],"bd":"¥3,000〜3,999（口コミ）","dj":"カウンター7席と小上がりの居酒屋。手頃なおばんざいや煮付け、刺身がそろう。","dk":"카운터 7석과 좌식 자리가 있는 이자카야. 저렴한 오반자이(가정식 반찬), 생선조림, 회가 있다.","rj":"おばんざい・煮付け・刺身","rk":"오반자이·생선조림·회","tags":["smk","res"],"nj":"社内メンバーのおすすめ店。人気店なので予約がおすすめ。全席喫煙可。個室・貸切なし。","nk":"사내 멤버 추천 가게. 인기 가게라 예약 추천. 전석 흡연 가능. 룸·대관 없음.","src":[["食べログ","https://tabelog.com/hokkaido/A0112/A011201/1009574/"]],"lat":42.984051,"lng":144.387813},{"n":69,"name":"焼鳥 わじま家","kana":"わじまや","ko":"야키토리 와지마야","g":"izakaya","gj":"焼き鳥","gk":"야키토리","meal":"D","area":"B","addr":"釧路市末広町3-7","tel":"0154-65-9990","m":866,"h":[["123456","18:00","24:00"]],"dj":"2023年に春採から末広へ移った焼き鳥店。十勝かみこみ豚の豚串や牛サガリ、豚丼がある。","dk":"2023년에 하루토리에서 스에히로로 옮긴 야키토리집. 도카치 가미코미 돼지로 만든 돼지 꼬치, 소 사가리, 부타동이 있다.","rj":"豚串（十勝かみこみ豚）・牛サガリ・豚丼","rk":"돼지 꼬치(도카치 가미코미 돼지)·소 사가리·부타동","tags":["smk"],"nj":"社内メンバーのおすすめ店（リストの表記は「わじまや」）。カード不可、QR決済可。お通し¥500。","nk":"사내 멤버 추천 가게(리스트 표기는 「わじまや」). 카드 불가, QR 결제 가능. 오토시(기본 안주) ¥500.","src":[["食べログ","https://tabelog.com/hokkaido/A0112/A011201/1077523/"]],"lat":42.983086,"lng":144.387351},{"n":70,"name":"溶岩焼 こじゃれ","kana":"こじゃれ","ko":"용암구이 고자레","g":"izakaya","g2":["meat"],"gj":"溶岩焼き・もつ鍋","gk":"용암석 구이·모츠나베","meal":"D","area":"B","addr":"釧路市栄町5-2","tel":"0154-68-5886","m":791,"h":[["0123456","18:00","24:00"]],"lo":"L.O. 23:00","cx":["irr"],"chk":true,"bd":"¥4,000〜4,999","dj":"溶岩プレートで焼く料理ともつ鍋の店。個室があり、飲み放題付きのコースで宴会にも使える。","dk":"용암석 플레이트 구이와 모츠나베(곱창전골) 가게. 룸이 있고 노미호다이 포함 코스로 회식에도 좋다.","rj":"手羽先・馬刺し・こじゃれ特製タレザンギ","rk":"닭날개·말고기 회·고자레 특제 소스 잔기","tags":["room","big","smk","nomi"],"pj":"もつ鍋コース ¥6,000（90分飲み放題付き）／個室 10〜20名","pk":"모츠나베 코스 ¥6,000(90분 노미호다이 포함)/룸 10~20명","nj":"社内メンバーのおすすめ店。定休日は不定休とする情報と水曜休とする情報がある。全席喫煙可。カード可。","nk":"사내 멤버 추천 가게. 휴무일은 부정기라는 정보와 수요일이라는 정보가 있음. 전석 흡연 가능. 카드 가능.","src":[["食べログ","https://tabelog.com/hokkaido/A0112/A011201/1026385/"]],"lat":42.985063,"lng":144.387444},{"n":71,"name":"Potion","kana":"ぽーしょん","ko":"포션","g":"izakaya","gj":"ビストロ（イタリアン）","gk":"비스트로(이탈리안)","meal":"D","area":"B","addr":"釧路市川上町4-1 野口ビル2F","tel":"090-5957-3192","m":895,"h":[["124","18:00","23:00"],["56","18:00","23:30"],["0","14:00","19:30"]],"dj":"赤ちょうちん横丁から野口ビルに移ったビストロ。自家製の燻製やベーコンを肴にワインが飲める。日曜は14時から開く。","dk":"아카초친 요코초에서 노구치 빌딩으로 옮긴 비스트로. 직접 만든 훈제 요리와 베이컨을 안주로 와인을 마실 수 있다. 일요일은 14시부터 연다.","rj":"前菜と燻製のたっぷりプレート（¥1,300〜1,800）・自家製ベーコン","rk":"전채와 훈제 듬뿍 플레이트(¥1,300~1,800)·수제 베이컨","tags":["room"],"nj":"社内メンバーのおすすめ店（リストの表記は「ビストロ Potion」）。貸切可。カード・QR決済可。","nk":"사내 멤버 추천 가게(리스트 표기는 「ビストロ Potion」). 대관 가능. 카드·QR 결제 가능.","src":[["食べログ","https://tabelog.com/hokkaido/A0112/A011201/1077935/"]],"lat":42.984558,"lng":144.389376},{"n":72,"name":"こじゃれた酒場 おだし","kana":"おだし","ko":"고자레타 사카바 오다시","g":"izakaya","gj":"鍋・出汁料理","gk":"나베·다시(육수) 요리","meal":"D","area":"B","addr":"釧路市栄町3-2-12 いちのみやビル1F","tel":"0154-64-7992","m":930,"h":[["123456","18:00","24:00"],["0","18:00","22:00"]],"cx":["irr"],"bd":"¥5,000〜5,999","dj":"出汁を生かした料理と鍋の酒場。個室があり、全席禁煙。","dk":"육수를 살린 요리와 나베 주점. 룸이 있고 전석 금연.","rj":"鴨鍋・モツ鍋・鶏鍋","rk":"오리 나베·모츠나베·닭 나베","tags":["room","nosmk"],"pj":"鍋コース ¥5,000（鴨・モツ・鶏）","pk":"나베 코스 ¥5,000(오리·곱창·닭)","nj":"社内メンバーのおすすめ店。貸切不可。駐車場なし。","nk":"사내 멤버 추천 가게. 대관 불가. 주차장 없음.","src":[["食べログ","https://tabelog.com/hokkaido/A0112/A011201/1079497/"]],"lat":42.983086,"lng":144.387835},{"n":73,"name":"めしべ","kana":"めしべ","ko":"메시베","g":"izakaya","gj":"居酒屋・焼き鳥","gk":"이자카야·야키토리","meal":"D","area":"B","addr":"釧路市栄町3-1","tel":"090-9753-9344","m":929,"h":[["0123456","17:00","27:00"]],"cx":["mon13"],"bd":"¥3,000〜3,999","dj":"カウンターだけの居酒屋。阿寒ポークの豚串やミノ刺しがあり、朝3時まで開いている。","dk":"카운터석만 있는 이자카야. 아칸 포크 돼지 꼬치와 미노 회가 있고 새벽 3시까지 연다.","rj":"ミノ刺し・豚串（阿寒ポーク）・馬刺し","rk":"미노(소 양) 회·돼지 꼬치(아칸 포크)·말고기 회","tags":["smk","solo"],"nj":"社内メンバーのおすすめ店。火曜は「お寿司の日」。全席喫煙可。","nk":"사내 멤버 추천 가게. 화요일은 「스시의 날」. 전석 흡연 가능.","src":[["食べログ","https://tabelog.com/hokkaido/A0112/A011201/1017044/"]],"lat":42.983612,"lng":144.388956},{"n":74,"name":"ラーメンゆきかげ 末広店","kana":"ゆきかげ","ko":"라멘 유키카게 스에히로점","g":"ramen","gj":"ラーメン（貝出汁・深夜）","gk":"라멘(조개 육수·심야)","meal":"D","area":"B","addr":"釧路市栄町3-10 ベイサイドビル1F","m":894,"h":[["123456","21:00","27:00"]],"lo":"L.O. 2:30","bd":"¥1,000〜1,999","dj":"夜9時から朝3時まで開くラーメン店。貝出汁の醤油・塩と鶏白湯があり、飲んだ後の〆に。","dk":"밤 9시부터 새벽 3시까지 여는 라멘집. 조개 육수 간장·소금 라멘과 닭 백탕 라멘이 있어 술자리 마무리로 좋다.","rj":"貝出汁ラーメン（醤油・塩 ¥1,000）・鶏白湯","rk":"조개 육수 라멘(간장·소금 ¥1,000)·닭 백탕 라멘","nj":"社内メンバーのおすすめ店。2025年5月開店。現金のみ。電話番号の掲載なし。","nk":"사내 멤버 추천 가게. 2025년 5월 개점. 현금만 가능. 전화번호 미기재.","src":[["食べログ","https://tabelog.com/hokkaido/A0112/A011201/1081796/"]],"lat":42.983828,"lng":144.387031},{"n":75,"name":"ラーメン 寳龍 きけ川","kana":"ほうりゅう","ko":"라멘 호류 기케가와","g":"ramen","gj":"味噌ラーメン（深夜）","gk":"된장 라멘(심야)","meal":"D","area":"B","addr":"釧路市栄町3-1","tel":"0154-23-7786","m":884,"h":[["123456","19:00","27:00"]],"lo":"L.O. 2:30","cx":["hol"],"bd":"約¥1,000","dj":"夜7時から朝3時まで開く味噌ラーメンの店。カウンター10席。","dk":"밤 7시부터 새벽 3시까지 여는 된장 라멘 가게. 카운터 10석.","rj":"味噌ラーメン（¥1,000）","rk":"된장 라멘(¥1,000)","tags":["nosmk","nores","solo"],"nj":"社内メンバーのおすすめ店。リストの「ラーメン ほうりゅう」は、寳龍（ほうりゅう）のこの店と判断した。予約不可、全席禁煙。","nk":"사내 멤버 추천 가게. 리스트의 「ラーメン ほうりゅう」는 호류(寳龍)의 이 가게로 판단함. 예약 불가, 전석 금연.","src":[["食べログ","https://tabelog.com/hokkaido/A0112/A011201/1040395/"]],"lat":42.983003,"lng":144.388449},{"n":76,"name":"SEI SEI","kana":"せいせい","ko":"세이세이","g":"izakaya","gj":"創作串焼き","gk":"창작 꼬치구이","meal":"D","area":"B","addr":"釧路市川上町4-1-5 赤ちょうちん横丁","tel":"090-2810-1303","m":877,"h":[["0123456","18:00","24:00"]],"lo":"L.O. 23:30","cx":["irr"],"dj":"赤ちょうちん横丁にある創作串焼きの店。苦手なものを伝えれば、おまかせで焼いてくれる。","dk":"아카초친 요코초에 있는 창작 꼬치구이 가게. 못 먹는 걸 말하면 오마카세로 구워 준다.","rj":"豚バラ野菜巻き串・おまかせの創作串","rk":"삼겹살 채소말이 꼬치·오마카세 창작 꼬치","nj":"社内メンバーのおすすめ店（リストの表記は「あかちょうちん横丁: せいせい」）。7席。予約はInstagramのDMでも受け付け。キャッシュレス決済可。貸切可。","nk":"사내 멤버 추천 가게(리스트 표기는 「あかちょうちん横丁: せいせい」). 7석. 예약은 인스타그램 DM으로도 받음. 캐시리스 결제 가능. 대관 가능.","src":[["食べログ","https://tabelog.com/hokkaido/A0112/A011201/1061574/"],["赤ちょうちん横丁 公式","https://www.kushiro-akayoko.co.jp/shoplisting/"]],"lat":42.984045,"lng":144.389698},{"n":77,"name":"出汁料理・お酒 YOSUGA","kana":"よすが","ko":"다시 요리·술 요스가","g":"izakaya","gj":"出汁料理","gk":"다시(육수) 요리","meal":"D","area":"B","addr":"釧路市川上町4-1 赤ちょうちん横丁","tel":"080-6341-9849","m":897,"h":[["0123456","18:00","23:00"]],"cx":["irr"],"chk":true,"dj":"赤ちょうちん横丁にある出汁料理の店。道東の昆布でとる出汁を使い、出汁マイスターの資格を持つ女性店主が営む。","dk":"아카초친 요코초에 있는 다시(육수) 요리 가게. 홋카이도 동부 다시마로 낸 육수를 쓰며, 다시 마이스터 자격을 가진 여성 주인이 운영한다.","rj":"餡かけ出汁巻き玉子","rk":"앙카케 다시마키(걸쭉한 소스를 얹은 계란말이)","nj":"社内メンバーのおすすめ店。営業時間は横丁公式サイトの掲載値。別の紹介記事では火〜金 17:30〜23:00、土・祝 18:30〜23:00、日・月休。6席、キャッシュレス決済可。2023年9月開店。","nk":"사내 멤버 추천 가게. 영업시간은 요코초 공식 사이트 게재값. 다른 소개 글에는 화~금 17:30~23:00, 토·공휴일 18:30~23:00, 일·월 휴무. 6석, 캐시리스 결제 가능. 2023년 9월 개점.","src":[["食べログ","https://tabelog.com/hokkaido/A0112/A011201/1082929/"],["赤ちょうちん横丁 公式","https://www.kushiro-akayoko.co.jp/shoplisting/"]],"lat":42.984749,"lng":144.389881},{"n":78,"name":"Beer Bar RAW","ko":"비어 바 RAW","g":"izakaya","gj":"クラフトビールバー","gk":"크래프트 맥주 바","meal":"D","area":"B","addr":"釧路市川上町4-1-5 赤ちょうちん横丁","tel":"080-5593-3347","mc":930,"h":[["123456","18:00","24:00"]],"cx":["irr"],"dj":"赤ちょうちん横丁の小さなクラフトビールバー。樽生2種と国内外の缶・瓶40種以上がそろい、うまい棒は食べ放題。","dk":"아카초친 요코초의 작은 크래프트 맥주 바. 생맥주 2종과 국내외 캔·병맥주 40종 이상이 있고, 우마이봉(과자)은 무제한.","rj":"樽生クラフトビール・自家製ピクルス・鹿肉ソーセージ","rk":"크래프트 생맥주·수제 피클·사슴고기 소시지","tags":["smk","solo"],"nj":"社内メンバーのおすすめ店（リストの表記は「Beer bar raw」）。L字カウンター6席。喫煙可（2026年9月時点）。キャッシュレス決済可。","nk":"사내 멤버 추천 가게(리스트 표기는 「Beer bar raw」). ㄴ자 카운터 6석. 흡연 가능(2026년 9월 기준). 캐시리스 결제 가능.","src":[["CRAFT BEER SEEKER","https://craftbeerseeker.com/column/2025/06/03/craftbeer-seeker-kusiro/"],["来店記（2026年9月）","https://www.malanka.org/entry/beer-bar-raw-kushiro"],["赤ちょうちん横丁 公式","https://www.kushiro-akayoko.co.jp/shoplisting/"]],"lat":42.984225,"lng":144.389075},{"n":79,"name":"どーも どーも おお田です","kana":"どーもどーもおおたです","ko":"도모 도모 오타데스","g":"izakaya","g2":["sushi"],"gj":"居酒屋（海鮮）","gk":"이자카야(해산물)","meal":"D","area":"B","addr":"釧路市栄町3-1-5 鮨処三井 2F","tel":"090-2058-6761","m":899,"h":[["123456","18:00","25:00"]],"bd":"¥4,000〜4,999","dj":"栄町の「鮨処三井」の2階にある海鮮居酒屋。夜6時から深夜1時まで開いている。","dk":"사카에초 「스시도코로 미쓰이」 2층에 있는 해산물 이자카야. 저녁 6시부터 새벽 1시까지 연다.","nj":"社内メンバーのおすすめ店。カード・電子マネー・QR決済可。貸切可。個室・駐車場なし。","nk":"사내 멤버 추천 가게. 카드·전자머니·QR 결제 가능. 대관 가능. 룸·주차장 없음.","src":[["食べログ","https://tabelog.com/hokkaido/A0112/A011201/1068251/"]],"lat":42.984275,"lng":144.388589},{"n":80,"name":"Rush ton80","kana":"らっしゅとんはちじゅう","ko":"러시 톤80","g":"bar","gj":"ダーツ・カラオケバー","gk":"다트·노래 바","meal":"D","area":"B","addr":"釧路市末広町5-13 オリエンタルプラザ5F","tel":"0154-23-3470","mc":760,"h":[["123456","20:00","28:00"]],"bd":"¥2,500〜3,700（飲み放題＋チャージの目安）","dj":"オリプラ5階のダーツ・カラオケバー。釧路最大級というソフトダーツが並び、プロ選手のスタッフが投げ方を教えてくれる。カラオケ個室が1室あり、ハンバーガーやカレーなど食事もとれる。","dk":"오리프라 5층의 다트·노래 바. 구시로 최대급이라는 소프트 다트가 있고, 프로 선수인 스태프가 던지는 법을 알려 준다. 노래방 룸이 1실 있고 햄버거, 카레 같은 식사도 된다.","rj":"テリヤキバーガー・店長特製キーマカレー・ピザ","rk":"데리야키 버거·점장 특제 키마 카레·피자","tags":["room","smk","solo","nomi"],"pj":"飲み放題 20〜23時：5名以上¥2,000／5名未満¥2,500、23時〜：¥2,500／¥3,000。チャージ 20〜23時¥500、23時〜¥700","pk":"노미호다이 20~23시: 5명 이상 ¥2,000/5명 미만 ¥2,500, 23시~: ¥2,500/¥3,000. 자릿세 20~23시 ¥500, 23시~ ¥700","nj":"2〜3次会向け。カウンター10・ボックス5席。カラオケルームの料金は掲載ページに「90分¥3,000」と「一律¥1,000」の両方があり、店で確認。生ビール¥500。現金・カード・電子マネー可。オリプラ（オリエンタルプラザ）は約75軒が入る飲食ビルで、スナックやラウンジも多い。","nk":"2~3차용. 카운터 10·박스 5석. 노래방 룸 요금은 게재 페이지에 「90분 ¥3,000」과 「일률 ¥1,000」이 둘 다 있어 가게에서 확인. 생맥주 ¥500. 현금·카드·전자머니 가능. 오리프라(오리엔탈 플라자)는 약 75곳이 들어 있는 음식점 빌딩이라 스낵바·라운지도 많다.","src":[["ノマサル（オリプラ公式）","https://nomasaru.jp/store/rush-ton80/"],["オリプラの中の人（note）","https://note.com/nomasaru/n/nf1a03375fa6b"]],"lat":42.984823,"lng":144.38646},{"n":81,"name":"BAR GROOVE","kana":"ぐるーぶ","ko":"바 그루브","g":"bar","gj":"ダーツバー","gk":"다트 바","meal":"D","area":"B","addr":"釧路市末広町5-13 オリエンタルプラザ5F","tel":"0154-64-1192","mc":770,"h":[["1234","21:00","29:00"],["56","20:00","29:00"]],"chk":true,"bd":"¥3,000〜4,000","dj":"オリプラ5階のダーツバー。ダーツやゲームのほか、ビンゴ機能付きのカラオケもある。木目調の落ち着いた店内で、マスターのカクテルと選曲が売り。朝5時まで開いている。","dk":"오리프라 5층의 다트 바. 다트, 게임 외에 빙고 기능이 있는 노래방 기계도 있다. 나무 톤의 차분한 가게로, 마스터의 칵테일과 선곡이 자랑. 새벽 5시까지 연다.","rj":"マスターのカクテル","rk":"마스터의 칵테일","tags":["smk","solo","nomi"],"pj":"飲み放題 120分¥3,000（ホットペッパーでは女性¥2,000）・時間無制限¥4,000、ビール・イエガー込みは+¥500／学生プラン（平日）あり／貸切可","pk":"노미호다이 120분 ¥3,000(핫페퍼에는 여성 ¥2,000)·시간 무제한 ¥4,000, 맥주·예거 포함은 +¥500/학생 플랜(평일) 있음/대관 가능","nj":"2〜3次会向け。チャージ¥1,000（ノマサル掲載）。定休日はホットペッパーでは日曜、ノマサルでは不定休。席数も掲載サイトで差がある。20歳未満は入店不可。カード・電子マネー・QR決済可。オリプラ（オリエンタルプラザ）は約75軒が入る飲食ビルで、スナックやラウンジも多い。","nk":"2~3차용. 자릿세 ¥1,000(노마사루 게재). 휴무일은 핫페퍼에는 일요일, 노마사루에는 부정기. 좌석 수도 사이트마다 다르다. 20세 미만 입장 불가. 카드·전자머니·QR 결제 가능. 오리프라(오리엔탈 플라자)는 약 75곳이 들어 있는 음식점 빌딩이라 스낵바·라운지도 많다.","src":[["ホットペッパー","https://www.hotpepper.jp/strJ004498005/"],["ノマサル（オリプラ公式）","https://nomasaru.jp/store/groove/"]],"lat":42.984349,"lng":144.385486},{"n":82,"name":"パキラ","kana":"ぱきら","ko":"파키라","g":"bar","gj":"アミューズメントバー（シューティング・ダーツ）","gk":"어뮤즈먼트 바(사격 게임·다트)","meal":"D","area":"B","addr":"釧路市末広町5-13 オリエンタルプラザ2F","tel":"0154-65-1186","mc":830,"h":[["123456","20:00","28:00"]],"cx":["hol"],"bd":"約¥3,500（90分飲み放題＋チャージ）","dj":"オリプラ2階のアミューズメントバー。BB弾のガンで大画面を撃つシューティング「ガンアリーナ」は釧路でここだけ。人型の的やダーツなど8種類のゲームとカラオケで遊べる。","dk":"오리프라 2층의 어뮤즈먼트 바. BB탄 총으로 큰 화면을 쏘는 사격 게임 '건 아레나'는 구시로에서 여기뿐. 사람 모양 표적, 다트 등 8가지 게임과 노래방으로 놀 수 있다.","rj":"ウィンナーピザ","rk":"비엔나소시지 피자","tags":["big","smk","nomi"],"pj":"飲み放題 90分¥2,500（カラオケ込み）＋チャージ¥1,000／ボックス40席","pk":"노미호다이 90분 ¥2,500(노래방 포함)+자릿세 ¥1,000/박스석 40석","nj":"2〜3次会向け。ガンアリーナ単体の料金は掲載なし（店で確認）。生ビール¥500。現金・カード可。オリプラ（オリエンタルプラザ）は約75軒が入る飲食ビルで、スナックやラウンジも多い。","nk":"2~3차용. 건 아레나 단독 요금은 미게재(가게에서 확인). 생맥주 ¥500. 현금·카드 가능. 오리프라(오리엔탈 플라자)는 약 75곳이 들어 있는 음식점 빌딩이라 스낵바·라운지도 많다.","src":[["ノマサル（オリプラ公式）","https://nomasaru.jp/store/%E3%83%91%E3%82%AD%E3%83%A9/"]],"lat":42.984165,"lng":144.386696},{"n":83,"name":"丼＆バー ぷらぁる","kana":"ぷらぁる","ko":"돈부리&바 푸라아루","g":"bar","gj":"バー（カラオケあり）","gk":"바(노래방 기계 있음)","meal":"D","area":"B","addr":"釧路市栄町2-3-3 KUSHIRO SUEHIRO BASE 2F","mc":1060,"h":[["012356","18:00","27:00"]],"lo":"L.O. 2:30","bd":"¥3,000〜4,000","dj":"「丼＆バー」の名のとおり、お酒と料理を出すバー。カラオケとソファー席があり、深夜3時まで開いている。","dk":"'돈부리&바'라는 이름처럼 술과 요리를 내는 바. 노래방 기계와 소파석이 있고 새벽 3시까지 연다.","tags":["smk","nomi"],"pj":"飲み放題あり（料金は店で確認）／貸切は人数に応じて可","pk":"노미호다이 있음(요금은 가게에서 확인)/대관은 인원에 따라 가능","nj":"2〜3次会向け。21席（カウンター・ソファー）。カード・電子マネー・QR決済可。20歳未満は入店不可。延長営業あり、短縮営業の日はInstagramで告知。同じビルに「居酒屋 崎じい」（No.66）。電話番号は掲載サイトで非公開。","nk":"2~3차용. 21석(카운터·소파). 카드·전자머니·QR 결제 가능. 20세 미만 입장 불가. 연장 영업 있음, 단축 영업일은 인스타그램에 공지. 같은 건물에 「居酒屋 崎じい」(No.66). 전화번호는 게재 사이트에서 비공개.","src":[["ホットペッパー","https://www.hotpepper.jp/strJ004678539/"]],"lat":42.982454,"lng":144.388296},{"n":84,"name":"カラオケ歌屋 釧路末広店","kana":"うたや","ko":"가라오케 우타야 구시로 스에히로점","g":"bar","gj":"カラオケボックス","gk":"노래방(가라오케 박스)","meal":"D","area":"B","addr":"釧路市栄町4-2-1","tel":"0154-32-0388","m":874,"h":[["01234","18:00","27:00"],["56","18:00","30:00"]],"lo":"最終受付 閉店1時間前","lok":"최종 입장 폐점 1시간 전","cx":["none"],"dj":"末広・栄町の真ん中にあるカラオケボックス。部屋ごとに内装が違う21室と、30人まで入れるパーティールームがある。金・土は朝6時まで。","dk":"스에히로·사카에초 한가운데 있는 노래방. 방마다 인테리어가 다른 21개 룸과 30명까지 들어가는 파티룸이 있다. 금·토는 아침 6시까지.","tags":["room","big","nomi"],"pj":"パーティプラン（会員・2名〜・当日OK）2時間歌い放題＋飲み放題＋おつまみ ¥2,660〜（金・土 ¥3,060〜）／室料 一般¥480／30分（金・土¥580）／パーティールーム30名","pk":"파티 플랜(회원·2명~·당일 OK) 2시간 노래 무제한+노미호다이+안주 ¥2,660~(금·토 ¥3,060~)/룸 요금 일반 ¥480/30분(금·토 ¥580)/파티룸 30명","nj":"2〜3次会向け。料金は1人あたり。12/1〜1/11は特別料金期間（2026年の告知）。カード・電子マネー・QR決済可。駐車場なし。祝前日も朝6時まで。","nk":"2~3차용. 요금은 1인당. 12/1~1/11은 특별 요금 기간(2026년 공지). 카드·전자머니·QR 결제 가능. 주차장 없음. 공휴일 전날도 아침 6시까지.","src":[["公式（タカハシ）","https://www.takahasi.co.jp/shop/detail/?shop=u-ks"],["食べログ","https://tabelog.com/hokkaido/A0112/A011201/1058047/"]],"lat":42.984941,"lng":144.38824},{"n":85,"name":"祐っ人","kana":"すけっと","ko":"스켓토","g":"izakaya","g2":["robata","sushi"],"gj":"居酒屋・ダイニングバー（炉端・海鮮）","gk":"이자카야·다이닝 바(로바타·해산물)","meal":"D","area":"A","addr":"釧路市若松町2-10","tel":"0154-24-0505","m":176,"h":[["123456","17:30","29:00"]],"chk":true,"bd":"¥3,000〜3,999（口コミ）","dj":"釧路駅の裏手、古い飲み屋街にある小さな店。炭火の炉端焼きと海鮮が口コミで評判で、花咲ガニやつぶが並ぶ豪華なお通しがよく話題になる。地元客でにぎわう。","dk":"구시로역 뒤편 오래된 술집 골목에 있는 작은 가게. 숯불 로바타야키와 해산물이 후기에서 평이 좋고, 하나사키 게·쓰부(골뱅이) 등이 나오는 푸짐한 오토시(기본 안주)가 자주 언급된다. 현지 손님으로 붐빈다.","rj":"お通し（花咲ガニ・つぶ・刺身など）・牛かぶり・炉端焼き・砂肝焼き","rk":"오토시(하나사키 게·골뱅이·회 등)·규카부리(소 꽃등심 바깥쪽 부위)·로바타야키·닭모래집 구이","nj":"駅から176m（食べログ）。営業時間は食べログの値（約1か月前の更新）で、以前の掲載は18:00〜23:00・日祝休だった。日曜休。予約可。カードはJCB・AMEX。駐車場なし。カラオケもできるという口コミ（2023年）あり。店主は一見こわそうだが話しやすいという口コミも。","nk":"역에서 176m(타베로그). 영업시간은 타베로그 값(약 1개월 전 갱신)이고, 예전 게재는 18:00~23:00·일요일과 공휴일 휴무였다. 일요일 휴무. 예약 가능. 카드는 JCB·AMEX. 주차장 없음. 노래방도 된다는 후기(2023년) 있음. 주인이 첫인상은 무서워 보여도 말 붙이기 쉽다는 후기도 있다.","src":[["食べログ","https://tabelog.com/hokkaido/A0112/A011201/1041089/"]],"lat":42.993088,"lng":144.383634},{"n":86,"name":"Casual Bar NOW","kana":"かじゅあるばーなう","ko":"캐주얼 바 나우","g":"bar","gj":"カジュアルバー（ダーツ・カラオケ）","gk":"캐주얼 바(다트·노래방)","meal":"D","area":"B","addr":"釧路市末広町2-22-1 LSビル4F","tel":"0154-68-5123","m":960,"h":[["1234","20:00","27:00"],["56","20:00","29:00"]],"bd":"¥3,000〜5,000（2時間飲み放題の料金）","dj":"カウンターとソファー席がある、ブルックリン風のワンフロアのカジュアルバー。最新のダーツとカラオケがあり、飲み物はカクテルやノンアルコールを含めて220種類以上。最大60名で貸切もできる。","dk":"카운터와 소파석이 있는 브루클린풍 원플로어 캐주얼 바. 최신 다트와 노래방 기계가 있고, 음료는 칵테일·무알코올을 포함해 220종 이상. 최대 60명까지 대관 가능.","rj":"タピオカカクテルなどのオリジナルカクテル・SORACHI 1984（生）","rk":"타피오카 칵테일 등 오리지널 칵테일·SORACHI 1984(생맥주)","tags":["big","smk","nomi"],"pj":"2時間飲み放題 ¥3,500（公式）※¥3,000〜・カラオケ込みとする掲載や口コミもあり、延長1時間¥1,000（口コミ）／プレミアムウイスキー付き2時間¥5,000（公式）／チャージ¥1,500（お通し2品付き）の記載あり（ぐるなび）／貸切〜60名（日曜・営業時間外も相談可）","pk":"2시간 노미호다이 ¥3,500(공식) ※¥3,000~·노래방 포함이라는 게재·후기도 있음, 연장 1시간 ¥1,000(후기)/프리미엄 위스키 포함 2시간 ¥5,000(공식)/자릿세 ¥1,500(오토시 2품 포함) 기재 있음(구루나비)/대관 ~60명(일요일·영업시간 외도 상담 가능)","nj":"2〜3次会向け。全席喫煙可。個室・駐車場なし。金・土の閉店は公式サイトで翌5時、食べログでは翌3時。公式サイトの予約電話は050-5484-5017。若い客が多いという口コミ（2026年3月）あり。","nk":"2~3차용. 전석 흡연 가능. 룸·주차장 없음. 금·토 폐점 시간은 공식 사이트에는 새벽 5시, 타베로그에는 새벽 3시. 공식 사이트의 예약 전화는 050-5484-5017. 젊은 손님이 많다는 후기(2026년 3월) 있음.","src":[["公式（ぐるなび）","https://ha7y800.gorp.jp/"],["食べログ","https://tabelog.com/hokkaido/A0112/A011201/1084254/"],["ぐるなび（飲み放題）","https://r.gnavi.co.jp/epczaa2h0000/menu1/"]],"lat":42.981934,"lng":144.387158},{"n":87,"name":"PUB＆LIVING ルーバランサー","kana":"るーばらんさー","ko":"펍&리빙 루바란사","g":"bar","gj":"ダーツ・カラオケバー","gk":"다트·노래 바","meal":"D","area":"B","addr":"釧路市末広町2-26 第2アビリアビル","tel":"0154-24-2380","mc":930,"h":[["012456","20:00","28:00"]],"chk":true,"dj":"末広の古くからあるダーツ・カラオケバー（20年以上前のブログにも登場）。オーナーが代わってリニューアルオープンした。席はテーブル・カウンター・小上がり。","dk":"스에히로의 오래된 다트·노래 바(20년도 더 된 블로그에도 등장). 주인이 바뀌어 리뉴얼 오픈했다. 좌석은 테이블·카운터·고아가리(신발 벗고 앉는 자리).","tags":["smk"],"nj":"2〜3次会向け。支払いは現金のみ。駐車場なし。予約はInstagramのDMか電話（紹介投稿では「△」）。営業時間・定休日（水曜）は地元情報アカウントのInstagram紹介投稿（投稿年は不明）の値で、同じ投稿に6月10日にオーナーが代わってリニューアルオープンしたとある。本格的なラーメンがメニューにあるという口コミもある。釧路駅から徒歩約12分（Yahoo!マップ）。情報が少ないので来店前に電話で確認を。「ル・バランサー」「スナック ルー・バランサー」の表記もある。","nk":"2~3차용. 현금만 가능. 주차장 없음. 예약은 인스타그램 DM이나 전화(소개 글에는 「△」). 영업시간·휴무일(수요일)은 지역 정보 계정의 인스타그램 소개 글(작성 연도 불명) 값이고, 같은 글에 6월 10일에 주인이 바뀌어 리뉴얼 오픈했다고 나온다. 메뉴에 제대로 된 라멘이 있다는 후기도 있다. 구시로역에서 걸어서 약 12분(Yahoo! 지도). 정보가 적으니 가기 전에 전화로 확인할 것. 「ル・バランサー」「スナック ルー・バランサー」로 표기하기도 한다.","src":[["Instagram紹介投稿（picuki）","https://www.picuki.com/tag/%E9%87%A7%E8%B7%AFBAR"],["トリップアドバイザー","https://www.tripadvisor.jp/Restaurant_Review-g298147-d9923889-Reviews-Pub_Living_Roue_Brancher-Kushiro_Hokkaido.html"],["スナックナビ","https://snacknavi.com/hokkaidou/shop2098.html"]],"lat":42.983219,"lng":144.386901}]</script>
+<script>
+{
+const D = JSON.parse(document.getElementById('data').textContent);
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const T = {
+ ja: {
+  docTitle:'釧路 ランチ＆ディナーマップ', kicker:'満喫しよ！釧路！', title:'釧路 ランチ＆ディナーマップ',
+  lead:'釧路の昼と夜を満喫できるお店リストを用意しました！ ランチ・ディナーの営業情報や予算、アクセスなどをまとめています。来店前に各店へご確認ください。',
+  stShops:'軒', stLunch:'ランチ可', stDinner:'ディナー可', stLate:'深夜0時以降も営業',
+  noticeHead:'年末年始', notice:'12/29〜1/5頃は休業・時短営業の店が多くなります。来店前に電話で確認してください。',
+  searchLabel:'検索', searchPh:'店名・料理・エリアで検索', filters:'絞り込み', mealAll:'すべて', mealL:'ランチ', mealD:'ディナー',
+  genreAll:'全ジャンル', areaAll:'全エリア', openNow:'いま営業中', favOnly:'★ 行きたい', pptOnly:'おすすめ', nomiOnly:'飲み放題あり', party:'宴会・コース', nomiPill:'飲み放題',
+  sortLabel:'並び替え', sortNum:'番号順', sortDist:'駅から近い順', reset:'条件をリセット',
+  tabList:'リスト', tabMap:'マップ', count:'{n}軒を表示（全{t}軒）', empty:'条件に合う店がありません。',
+  viewZoom:'末広・栄町', viewCenter:'中心部', viewWide:'広域', lgL:'ランチ', lgD:'ディナー', lgLD:'昼・夜', lgOffice:'釧路事務所',
+  mapNote:'概略図（位置関係の目安）。ピンは町丁目単位の代表点をもとにした目安の位置です。店が集まる末広・栄町は「末広・栄町」で拡大、車で5〜10分の店は「広域」で表示。正確な場所は各店の「Googleマップで開く」から確認してください。',
+  mapTitle:'釧路中心部の概略地図', cluster:'中心部 {n}軒 ▸',
+  open:'営業中', until:'{t}まで', closedToday:'本日定休', from:'{t}から', ended:'本日の営業終了', today:'本日',
+  fromSt:'駅から約{d}', walk:'徒歩{m}分', car:'車で約{m}分', lunch:'昼', dinner:'夜',
+  everyday:'毎日', youbi:'曜', tom:'翌',
+  hours:'営業時間', closed:'定休日', budget:'予算', address:'住所', phone:'電話', access:'アクセス', fac:'席・設備',
+  rec:'おすすめ', memo:'メモ', sources:'出典', openMap:'Googleマップで開く', call:'電話する', copy:'住所をコピー', copied:'コピーしました',
+  photos:'写真を見る（食べログ）',   // 追加: 食べログの写真一覧へのリンク
+  favAdd:'☆ 行きたい', favOn:'★ 行きたい（登録済み）', prev:'← 前の店', next:'次の店 →', close:'閉じる', chk:'要確認', ppt:'おすすめ',
+  pptSlide:'社内PPT「釧路 ランチ＆ディナーマップ（2026年12月版）」スライド{n}', noTel:'掲載サイトで確認', favAria:'行きたいに追加',
+  footHead:'データについて',
+  foot1:'営業時間・定休日・予算は、2026年12月時点の各サイト掲載情報（食べログ、ホットペッパー、店舗の公式情報など）をもとにまとめた目安です。祝日・年末年始・臨時休業は反映していません。来店前に各店へご確認ください。',
+  foot2:'1〜11番は社内PPT「釧路 ランチ＆ディナーマップ（2026年12月版）」スライド2〜4の掲載店です。PPTの値と今回の調査結果が異なる項目は、各店の「メモ」に両方を記載しています。',
+  foot3:'「いま営業中」は日本時間の現在時刻と掲載時間から計算した目安です。',
+  foot4:'地図は位置関係の目安を示す概略図です。ピンの位置は町丁目単位の代表点（Geolonia 住所データ／国土交通省 位置参照情報ほか）をもとにしています。',
+  foot5:'2026年12月版・調査日 2026-12-18',
+  area:{A:'駅前・北大通', B:'末広・栄町・MOO', C:'車で5〜10分'},
+  genre:{robata:'炉ばた焼き', sushi:'寿司・海鮮', ramen:'ラーメン', local:'ご当地グルメ', meat:'焼肉・ジンギスカン', light:'そば・カレー・洋食', izakaya:'居酒屋・ビストロ', bar:'バー・ダーツ・カラオケ'},
+  meal:{L:'ランチ', D:'ディナー', LD:'ランチ・ディナー'},
+  tag:{room:'個室', big:'大人数OK', nosmk:'禁煙', smk:'喫煙可', part:'分煙', res:'予約推奨', nores:'予約不可', park:'駐車場', solo:'1人でも入りやすい', late:'深夜営業', nomi:'飲み放題あり'},
+  cx:{tue1:'月1回 火曜休（要確認）', bighouse:'ビッグハウスの休業日に準じる', sunopen:'臨時営業あり', hol:'祝日休', irr:'不定休', nye:'12/31・1/1休', none:'無休', unk:'記載なし（要確認）', mon3:'第3月曜休', mon13:'第1・3月曜休'},
+  days:['日','月','火','水','木','金','土'], rng:'〜', sep:'・', map:{station:'JR釧路駅', river:'釧路川', bridge:'幣舞橋', kusuri:'久寿里橋', zone:'末広・栄町', street:'北大通', sea:'太平洋', port:'釧路港へ', office:'釧路事務所', moo:'MOO', harutori:'春採'}
+ },
+ ko: {
+  docTitle:'구시로 런치 & 디너 맵', kicker:'구시로를 즐기세요!', title:'구시로 런치 & 디너 맵',
+  lead:'구시로의 낮과 밤을 즐길 수 있는 가게 리스트를 준비했습니다! 런치·디너 영업 정보와 예산, 교통편 등을 정리했습니다. 방문 전에 각 가게에 확인하세요.',
+  stShops:'곳', stLunch:'점심 가능', stDinner:'저녁 가능', stLate:'자정 이후 영업',
+  noticeHead:'연말연시', notice:'12/29~1/5 무렵에는 휴무·단축 영업하는 가게가 많습니다. 방문 전에 전화로 확인하세요.',
+  searchLabel:'검색', searchPh:'가게 이름·요리·지역으로 검색', filters:'조건', mealAll:'전체', mealL:'점심', mealD:'저녁',
+  genreAll:'전체 장르', areaAll:'전체 지역', openNow:'지금 영업 중', favOnly:'★ 가고 싶다', pptOnly:'추천', nomiOnly:'노미호다이 있음', party:'연회·코스', nomiPill:'노미호다이',
+  sortLabel:'정렬', sortNum:'번호순', sortDist:'역에서 가까운 순', reset:'조건 초기화',
+  tabList:'목록', tabMap:'지도', count:'{n}곳 표시 (전체 {t}곳)', empty:'조건에 맞는 가게가 없습니다.',
+  viewZoom:'스에히로·사카에초', viewCenter:'중심부', viewWide:'광역', lgL:'점심', lgD:'저녁', lgLD:'점심·저녁', lgOffice:'구시로 사무소',
+  mapNote:'개략도(위치 관계 참고용). 핀은 동네(조메) 단위 대표 지점을 기준으로 한 대략적인 위치입니다. 가게가 몰린 스에히로·사카에초는 "스에히로·사카에초"로 확대, 차로 5~10분 거리의 가게는 "광역"에서 볼 수 있습니다. 정확한 위치는 각 가게의 "Google 지도에서 열기"로 확인하세요.',
+  mapTitle:'구시로 중심부 개략 지도', cluster:'중심부 {n}곳 ▸',
+  open:'영업 중', until:'{t}까지', closedToday:'오늘 휴무', from:'{t}부터', ended:'오늘 영업 종료', today:'오늘',
+  fromSt:'역에서 약 {d}', walk:'도보 {m}분', car:'차로 약 {m}분', lunch:'점심', dinner:'저녁',
+  everyday:'매일', youbi:'요일', tom:'익일 ',
+  hours:'영업시간', closed:'휴무일', budget:'예산', address:'주소', phone:'전화', access:'교통', fac:'좌석·설비',
+  rec:'추천 메뉴', memo:'메모', sources:'출처', openMap:'Google 지도에서 열기', call:'전화 걸기', copy:'주소 복사', copied:'복사했습니다',
+  photos:'사진 보기(타베로그)',   // 追加: 食べログの写真一覧へのリンク
+  favAdd:'☆ 가고 싶다', favOn:'★ 가고 싶다 (등록됨)', prev:'← 이전 가게', next:'다음 가게 →', close:'닫기', chk:'확인 필요', ppt:'추천',
+  pptSlide:'사내 PPT 「구시로 런치 & 디너 맵(2026년 12월판)」 슬라이드 {n}', noTel:'게재 사이트에서 확인', favAria:'가고 싶다에 추가',
+  footHead:'데이터 안내',
+  foot1:'영업시간·휴무일·예산은 2026년 12월 기준 각 사이트 게재 정보(타베로그, 핫페퍼, 가게 공식 정보 등)를 바탕으로 정리한 참고값입니다. 공휴일·연말연시·임시 휴무는 반영하지 않았습니다. 방문 전에 각 가게에 확인하세요.',
+  foot2:'1~11번은 사내 PPT 「구시로 런치 & 디너 맵(2026년 12월판)」 슬라이드 2~4에 실린 가게입니다. PPT 값과 이번 조사 결과가 다른 항목은 각 가게의 "메모"에 둘 다 적었습니다.',
+  foot3:'"지금 영업 중"은 일본 시간 현재 시각과 게재된 영업시간으로 계산한 참고값입니다.',
+  foot4:'지도는 위치 관계를 보여 주는 개략도입니다. 핀 위치는 동네(조메) 단위 대표 지점(Geolonia 주소 데이터 / 일본 국토교통성 위치참조정보 등)을 기준으로 했습니다.',
+  foot5:'2026년 12월판 · 조사일 2026-12-18',
+  area:{A:'역 앞·기타오도리', B:'스에히로·사카에초·MOO', C:'차로 5~10분'},
+  genre:{robata:'로바타야키', sushi:'스시·해산물', ramen:'라멘', local:'향토 음식', meat:'야키니쿠·징기스칸', light:'소바·카레·양식', izakaya:'이자카야·비스트로', bar:'바·다트·노래방'},
+  meal:{L:'점심', D:'저녁', LD:'점심·저녁'},
+  tag:{room:'룸(개별실)', big:'단체 가능', nosmk:'금연', smk:'흡연 가능', part:'분연', res:'예약 추천', nores:'예약 불가', park:'주차장', solo:'혼자서도 OK', late:'심야 영업', nomi:'노미호다이 있음'},
+  cx:{tue1:'월 1회 화요일 휴무(확인 필요)', bighouse:'빅하우스 휴무일에 따름', sunopen:'임시 영업일 있음', hol:'공휴일 휴무', irr:'부정기 휴무', nye:'12/31·1/1 휴무', none:'연중무휴', unk:'기재 없음(확인 필요)', mon3:'셋째 주 월요일 휴무', mon13:'첫째·셋째 주 월요일 휴무'},
+  days:['일','월','화','수','목','금','토'], rng:'~', sep:'·', map:{station:'JR 구시로역', river:'구시로강', bridge:'누사마이바시', kusuri:'구스리바시', zone:'스에히로·사카에초', street:'기타오도리', sea:'태평양', port:'구시로항 방면', office:'구시로 사무소', moo:'MOO', harutori:'하루토리'}
+ }
+};
+
+const SRC_KO = {'食べログ':'타베로그','ホットペッパー':'핫페퍼','るるぶ':'루루부','まっぷる':'맛푸루','旅色':'다비이로','一休':'잇큐','ぐるなび':'구루나비','食べログまとめ':'타베로그 정리 기사','ウォーカープラス':'워커플러스','プリンスホテル公式':'프린스 호텔 공식','GLTJP（店舗公式確認）':'GLTJP(가게 공식 확인)','NAVITIME（ホットペッパー掲載情報）':'NAVITIME(핫페퍼 게재 정보)','食べログ（ビストロ一覧）':'타베로그(비스트로 목록)','旅色（店舗ページ）':'다비이로(가게 페이지)','プリンスホテル公式（グループ昼食）':'프린스 호텔 공식(단체 점심)'};
+const GENRES = ['robata','sushi','ramen','local','meat','light','izakaya','bar'];
+const AREAS = ['A','B','C'];
+const ORDER = [1,2,3,4,5,6,0];
+
+let S = {lang:'ja', q:'', meal:'all', genre:'all', area:'all', open:false, fav:false, ppt:false, nomi:false, sort:'num', view:'center', tab:'list'};
+let favs = new Set();
+try { favs = new Set(JSON.parse(localStorage.getItem('kushiro-map-fav') || '[]')); } catch (e) {}
+const saveFav = () => { try { localStorage.setItem('kushiro-map-fav', JSON.stringify([...favs])); } catch (e) {} };
+
+const tt = (k, v) => { let s = T[S.lang][k] ?? T.ja[k] ?? k; if (v) for (const [a,b] of Object.entries(v)) s = s.replace('{'+a+'}', b); return s; };
+const toMin = t => { const [h,m] = t.split(':').map(Number); return h*60+m; };
+const fmtT = (mins, lang) => { const L = T[lang]; let h = Math.floor(mins/60), m = mins%60; const pre = h >= 24 ? L.tom : ''; if (h >= 24) h -= 24; return pre + h + ':' + String(m).padStart(2,'0'); };
+const nameOf = s => S.lang === 'ko' ? s.ko : s.name;
+const subOf = s => S.lang === 'ko' ? s.name : (s.kana || '');
+
+/* ---------- hours ---------- */
+function rangesOn(s, d) { return s.h.filter(r => r[0].includes(String(d))).map(r => [toMin(r[1]), toMin(r[2])]); }
+function dayLabel(days, lang) {
+  const L = T[lang]; if (days.length === 7) return L.everyday;
+  const idx = days.map(d => ORDER.indexOf(d)).sort((a,b)=>a-b); const runs = []; let cur = [idx[0]];
+  for (let i = 1; i < idx.length; i++) { if (idx[i] === cur[cur.length-1] + 1) cur.push(idx[i]); else { runs.push(cur); cur = [idx[i]]; } }
+  runs.push(cur);
+  return runs.map(r => r.length >= 3 ? L.days[ORDER[r[0]]] + L.rng + L.days[ORDER[r[r.length-1]]] : r.map(i => L.days[ORDER[i]]).join(L.sep)).join(L.sep);
+}
+function hoursLines(s, lang) {
+  const groups = new Map();
+  for (const d of ORDER) { const rs = rangesOn(s, d); if (!rs.length) continue; const key = rs.map(r => fmtT(r[0],lang)+'–'+fmtT(r[1],lang)).join(', '); if (!groups.has(key)) groups.set(key, []); groups.get(key).push(d); }
+  return [...groups].map(([k, ds]) => dayLabel(ds, lang) + '  ' + k);
+}
+function closedText(s, lang) {
+  const L = T[lang]; const off = ORDER.filter(d => !rangesOn(s, d).length); const parts = [];
+  if (off.length) parts.push(off.map(d => L.days[d]).join(L.sep) + L.youbi);
+  for (const c of (s.cx || [])) parts.push(L.cx[c]);
+  return parts.length ? parts.join(' ／ ') : '—';
+}
+function jstNow() {
+  const p = new Intl.DateTimeFormat('en-US', {timeZone:'Asia/Tokyo', weekday:'short', hour:'2-digit', minute:'2-digit', hourCycle:'h23'}).formatToParts(new Date());
+  const g = t => p.find(x => x.type === t)?.value;
+  return {day:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(g('weekday')), min:(Number(g('hour'))%24)*60 + Number(g('minute'))};
+}
+function status(s, now) {
+  const {day, min} = now; const prev = (day+6)%7;
+  for (const [o,c] of rangesOn(s, day)) if (o <= min && min < c) return {open:true, until:c};
+  for (const [o,c] of rangesOn(s, prev)) if (c > 1440 && min < c-1440) return {open:true, until:c};
+  const today = rangesOn(s, day);
+  if (!today.length) return {open:false, kind:'closedToday'};
+  const next = today.map(r => r[0]).filter(o => o > min).sort((a,b)=>a-b)[0];
+  return next !== undefined ? {open:false, kind:'from', at:next} : {open:false, kind:'ended'};
+}
+function statusHTML(s, now) {
+  const st = status(s, now);
+  if (st.open) return `<span class="st o">${esc(tt('open'))}</span><span>${esc(tt('until',{t:fmtT(st.until, S.lang)}))}</span>`;
+  const label = st.kind === 'from' ? tt('from',{t:fmtT(st.at, S.lang)}) : tt(st.kind);
+  const today = rangesOn(s, now.day).map(r => fmtT(r[0],S.lang)+'–'+fmtT(r[1],S.lang)).join(', ');
+  return `<span class="st c">${esc(label)}</span>` + (today && st.kind !== 'from' ? `<span>${esc(tt('today'))} ${esc(today)}</span>` : '');
+}
+const isLate = s => s.h.some(r => toMin(r[2]) > 1440);
+
+/* ---------- distance ---------- */
+function distText(s) {
+  const m = s.m || s.mc; const d = m >= 1000 ? (m/1000).toFixed(1) + 'km' : (Math.round(m/10)*10) + 'm';
+  if (s.car) return tt('car',{m:s.car}) + ' · ' + tt('fromSt',{d});
+  return tt('fromSt',{d}) + ' · ' + tt('walk',{m:Math.max(1, Math.round(m*1.25/80))});
+}
+const yen = v => S.lang === 'ko' ? v.replace(/約\s*/g, '약 ') : v;
+const budgetText = s => [s.bl ? tt('lunch')+' '+yen(s.bl) : '', s.bd ? tt('dinner')+' '+yen(s.bd) : ''].filter(Boolean).join(' ／ ');
+const budgetHTML = s => [s.bl ? tt('lunch')+' '+yen(s.bl) : '', s.bd ? tt('dinner')+' '+yen(s.bd) : ''].filter(Boolean).map(x => `<span class="nw">${esc(x)}</span>`).join(' ／ ');
+
+/* ---------- filtering ---------- */
+const inGenre = (s, g) => s.g === g || (s.g2 || []).includes(g);
+function filtered() {
+  const now = jstNow(); const q = S.q.trim().toLowerCase();
+  let r = D.filter(s => {
+    if (S.meal !== 'all' && !s.meal.includes(S.meal)) return false;
+    if (S.genre !== 'all' && !inGenre(s, S.genre)) return false;
+    if (S.area !== 'all' && s.area !== S.area) return false;
+    if (S.open && !status(s, now).open) return false;
+    if (S.fav && !favs.has(s.n)) return false;
+    if (S.ppt && !s.ppt) return false;
+    if (S.nomi && !(s.tags || []).includes('nomi')) return false;
+    if (q) { const hay = [s.name, s.kana, s.ko, s.gj, s.gk, s.rj, s.rk, s.pj, s.pk, s.addr, T.ja.area[s.area], T.ko.area[s.area], T.ja.genre[s.g], T.ko.genre[s.g]].join(' ').toLowerCase(); if (!hay.includes(q)) return false; }
+    return true;
+  });
+  if (S.sort === 'dist') r = r.slice().sort((a,b) => ((a.car ? 1e5 : 0) + (a.m||a.mc)) - ((b.car ? 1e5 : 0) + (b.m||b.mc)));
+  return r;
+}
+
+/* ---------- static text & controls ---------- */
+function applyStatic() {
+  document.documentElement.lang = S.lang;
+  document.title = tt('docTitle');
+  document.querySelectorAll('[data-t]').forEach(el => { el.textContent = tt(el.dataset.t); });
+  $('.lead').textContent = tt('lead', {t: D.length, a: D.length - 11});
+  document.querySelectorAll('[data-tp]').forEach(el => { el.placeholder = tt(el.dataset.tp); });
+  $('.kicker').innerHTML = tt('kicker').split(' | ').map(x => `<span class="nw">${esc(x)}</span>`).join(' ｜ ');
+  $('#mapTitle').textContent = tt('mapTitle');
+  $('#dClose').setAttribute('aria-label', tt('close'));
+  $('#langJa').setAttribute('aria-pressed', S.lang === 'ja'); $('#langKo').setAttribute('aria-pressed', S.lang === 'ko');
+  $('#genreChips').innerHTML = ['all', ...GENRES].map(g => `<button type="button" class="chip" data-genre="${g}" aria-pressed="${S.genre===g}">${esc(g==='all' ? tt('genreAll') : T[S.lang].genre[g])} <small>${g==='all' ? D.length : D.filter(s => inGenre(s, g)).length}</small></button>`).join('');
+  $('#areaChips').innerHTML = ['all', ...AREAS].map(a => `<button type="button" class="chip" data-area="${a}" aria-pressed="${S.area===a}">${esc(a==='all' ? tt('areaAll') : T[S.lang].area[a])}</button>`).join('');
+}
+function syncControls() {
+  document.querySelectorAll('#mealSeg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.meal === S.meal));
+  document.querySelectorAll('#genreChips button').forEach(b => b.setAttribute('aria-pressed', b.dataset.genre === S.genre));
+  document.querySelectorAll('#areaChips button').forEach(b => b.setAttribute('aria-pressed', b.dataset.area === S.area));
+  document.querySelectorAll('#viewSeg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === S.view));
+  $('#fOpen').setAttribute('aria-pressed', S.open); $('#fFav').setAttribute('aria-pressed', S.fav); $('#fPpt').setAttribute('aria-pressed', S.ppt); $('#fNomi').setAttribute('aria-pressed', S.nomi);
+  $('#sort').value = S.sort; if ($('#q').value !== S.q) $('#q').value = S.q;
+  const nf = [S.genre !== 'all', S.area !== 'all', S.open, S.fav, S.ppt, S.nomi, S.sort !== 'num'].filter(Boolean).length;
+  $('#fCount').hidden = !nf; $('#fCount').textContent = nf;
+}
+
+/* ---------- list ---------- */
+function renderList() {
+  const rows = filtered(); const now = jstNow();
+  $('#countLine').textContent = tt('count', {n: rows.length, t: D.length});
+  $('#empty').hidden = rows.length > 0;
+  $('#list').innerHTML = rows.map(s => `
+  <li class="card" data-n="${s.n}">
+    <button type="button" class="card-main" data-open="${s.n}">
+      <span class="num m-${s.meal}" aria-hidden="true">${s.n}</span>
+      <span>
+        <span class="ctop"><span>${esc(S.lang==='ko' ? s.gk : s.gj)}</span><span>· ${esc(T[S.lang].area[s.area])}</span>${s.ppt ? `<span class="pill ppt">${esc(tt('ppt'))}</span>` : ''}${(s.tags || []).includes('nomi') ? `<span class="pill nomi">${esc(tt('nomiPill'))}</span>` : ''}${s.chk ? `<span class="pill chk">${esc(tt('chk'))}</span>` : ''}</span>
+        <h3>${esc(nameOf(s))}</h3>
+        ${subOf(s) ? `<p class="sub">${esc(subOf(s))}</p>` : ''}
+        <p class="meta">${esc(distText(s))}</p>
+        <p class="today">${statusHTML(s, now)}</p>
+        ${budgetText(s) ? `<p class="meta">${budgetHTML(s)}</p>` : ''}
+      </span>
+    </button>
+    <button type="button" class="fav" data-fav="${s.n}" aria-pressed="${favs.has(s.n)}" aria-label="${esc(tt('favAria'))}: ${esc(nameOf(s))}">${favs.has(s.n) ? '★' : '☆'}</button>
+  </li>`).join('');
+  drawPins(rows);
+}
+
+/* ---------- map ---------- */
+const NS = 'http://www.w3.org/2000/svg';
+const LNG0 = 144.36, LAT0 = 43.001, KX = 81514, KY = 110950;
+const X = lng => (lng - LNG0) * KX, Y = lat => (LAT0 - lat) * KY;
+const P = ([lat, lng]) => [X(lng), Y(lat)];
+const VB = {zoom:[1890, 1500, 780, 860], center:[815, 600, 1916, 1900], wide:[-120, 130, 5180, 4170]};
+const CB = {x0: 900, x1: 2650, y0: 690, y1: 2420};
+let vb = VB.center.slice();
+const svg = $('#map');
+const RIVER = [[43.0012,144.3948],[42.9960,144.3932],[42.9920,144.3918],[42.9890,144.3910],[42.9860,144.3907],[42.9835,144.3906],[42.9820,144.3900],[42.9812,144.3888],[42.9808,144.3870],[42.9806,144.3856],[42.9806,144.3830],[42.9804,144.3800],[42.9800,144.3770],[42.9794,144.3740],[42.9786,144.3705]];
+const ZONE = [[42.9865,144.3853],[42.9865,144.3899],[42.9822,144.3899],[42.9815,144.3887],[42.9813,144.3858]];
+const STREET = [[42.9905,144.3821],[42.9806,144.3856],[42.9790,144.3862]];
+const PTS = {station:[42.9908,144.3820], office:[42.982975,144.384892], moo:[42.98175,144.38385]};
+const pathOf = pts => pts.map((p,i) => (i ? 'L' : 'M') + P(p).map(v => v.toFixed(1)).join(' ')).join(' ');
+function smooth(pts) { const q = pts.map(P); let d = `M${q[0][0].toFixed(1)} ${q[0][1].toFixed(1)}`; for (let i = 1; i < q.length - 1; i++) { const mx = (q[i][0]+q[i+1][0])/2, my = (q[i][1]+q[i+1][1])/2; d += ` Q${q[i][0].toFixed(1)} ${q[i][1].toFixed(1)} ${mx.toFixed(1)} ${my.toFixed(1)}`; } const l = q[q.length-1]; return d + ` L${l[0].toFixed(1)} ${l[1].toFixed(1)}`; }
+function pxGroup(x, y, inner, cls='') { return `<g class="px ${cls}" data-x="${x.toFixed(1)}" data-y="${y.toFixed(1)}">${inner}</g>`; }
+function drawBase() {
+  const M = T[S.lang].map;
+  const [sx, sy] = P(PTS.station), [ox, oy] = P(PTS.office);
+  const seaTop = Y(42.9662); let wave = `M-400 ${seaTop}`; for (let x = -400; x <= 5400; x += 200) wave += ` Q${x+100} ${seaTop + (x/200 % 2 ? 30 : -30)} ${x+200} ${seaTop}`;
+  const [kx1, ky1] = P([42.98335,144.3897]), [kx2, ky2] = P([42.98335,144.3917]);
+  const [bx1, by1] = P([42.9814,144.38548]), [bx2, by2] = P([42.9798,144.38578]);
+  svg.innerHTML = `<title id="mapTitle">${esc(tt('mapTitle'))}</title>
+  <rect x="-1000" y="-1000" width="8000" height="7000" fill="var(--land)"/>
+  <path d="${wave} L5400 6000 L-400 6000 Z" fill="var(--sea)"/>
+  <path id="zonePath" d="${pathOf(ZONE)} Z" fill="var(--zone)" stroke="var(--blue)" stroke-width="6" stroke-dasharray="18 14" style="cursor:zoom-in"/>
+  <path d="${smooth(RIVER)}" fill="none" stroke="var(--river)" stroke-width="100" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="${pathOf(STREET)}" fill="none" stroke="var(--street)" stroke-width="30" stroke-linecap="round"/>
+  <line x1="${bx1}" y1="${by1}" x2="${bx2}" y2="${by2}" stroke="var(--street)" stroke-width="34"/>
+  <line x1="${bx1}" y1="${by1}" x2="${bx2}" y2="${by2}" stroke="#888B8D" stroke-width="34" stroke-dasharray="2 10" opacity=".5"/>
+  <line x1="${kx1}" y1="${ky1}" x2="${kx2}" y2="${ky2}" stroke="var(--street)" stroke-width="24"/>
+  <rect x="${sx-95}" y="${sy-34}" width="190" height="68" rx="12" fill="var(--navy2)" stroke="#fff" stroke-width="5"/>
+  <g id="labels">
+   ${pxGroup(sx-95, sy, `<text class="lbl" text-anchor="end" x="-6" y="5">${esc(M.station)}</text>`)}
+   ${pxGroup(...P([42.9898,144.3899]), `<text class="lbl r" text-anchor="end" x="-4">${esc(M.river)}</text>`)}
+   ${pxGroup(...P([42.97905,144.3858]), `<text class="lbl" text-anchor="middle" y="10">${esc(M.bridge)}</text>`)}
+   ${pxGroup(...P([42.98335,144.3907]), `<text class="lbl" text-anchor="middle" y="26">${esc(M.kusuri)}</text>`, 'lc')}
+   ${pxGroup(...P([42.98625,144.3876]), `<text class="lbl" text-anchor="middle" style="fill:light-dark(#0074A8,#7fd0f2)">${esc(M.zone)}</text>`, 'lc')}
+   ${pxGroup(...P([42.9876,144.38245]), `<text class="lbl" text-anchor="end" x="-12">${esc(M.street)}</text>`, 'lc')}
+   ${pxGroup(...P([42.9786,144.3705]), `<text class="lbl r" text-anchor="start" x="6" y="24">← ${esc(M.port)}</text>`)}
+   ${pxGroup(2400, seaTop + 260, `<text class="lbl w" text-anchor="middle" style="font-size:15px;letter-spacing:.2em">${esc(M.sea)}</text>`)}
+   ${pxGroup(ox, oy, `<path d="M0 -10 L10 0 L0 10 L-10 0 Z" fill="#e3a300" stroke="#fff" stroke-width="2"/><text class="lbl" x="-14" y="4" text-anchor="end">${esc(M.office)}</text>`, 'lc')}
+  </g>
+  <g id="pins"></g><g id="clusterG"></g>`;
+}
+function drawPins(rows) {
+  const g = svg.querySelector('#pins'); if (!g) return;
+  const wide = S.view === 'wide';
+  svg.classList.toggle('wide', wide);
+  let inC = 0;
+  g.innerHTML = rows.map(s => {
+    const x = X(s.lng), y = Y(s.lat); const inside = x > CB.x0 && x < CB.x1 && y > CB.y0 && y < CB.y1;
+    if (wide && inside) { inC++; return ''; }
+    const fill = s.meal === 'L' ? 'var(--green)' : s.meal === 'D' ? 'var(--blue)' : 'var(--navy2)';
+    const outer = s.meal === 'LD' ? `<circle r="14.5" fill="var(--green)"/>` : '';
+    const inner = s.meal === 'LD' ? `<circle r="11" fill="${fill}" style="stroke:none"/>` : `<circle r="12" fill="${fill}"/>`;
+    return `<g class="px pin" data-x="${x.toFixed(1)}" data-y="${y.toFixed(1)}" data-n="${s.n}" tabindex="0" role="button" aria-label="${s.n}. ${esc(nameOf(s))}">${outer}${inner}<text y="4.5">${s.n}</text></g>`;
+  }).join('');
+  const cg = svg.querySelector('#clusterG');
+  if (wide && inC) { const cx = (CB.x0 + CB.x1)/2, cy = (CB.y0 + CB.y1)/2; const label = tt('cluster', {n: inC}); const w = label.length * 8 + 26;
+    cg.innerHTML = `<rect x="${CB.x0}" y="${CB.y0}" width="${CB.x1-CB.x0}" height="${CB.y1-CB.y0}" fill="var(--zone)" stroke="var(--navy)" stroke-width="8" stroke-dasharray="30 20" rx="40"/>` + pxGroup(cx, cy, `<rect x="${-w/2}" y="-17" width="${w}" height="34" rx="17"/><text y="5">${esc(label)}</text>`, 'cluster');
+  } else cg.innerHTML = '';
+  scalePx();
+}
+function scalePx() {
+  svg.setAttribute('viewBox', vb.map(v => v.toFixed(1)).join(' '));
+  const r = svg.getBoundingClientRect(); if (!r.width || !r.height) return;
+  const k = Math.max(vb[2] / r.width, vb[3] / r.height);
+  svg.querySelectorAll('.px').forEach(el => el.setAttribute('transform', `translate(${el.dataset.x} ${el.dataset.y}) scale(${k.toFixed(4)})`));
+}
+let anim = 0;
+function setView(v, animate = true) {
+  S.view = v; syncControls(); snap();
+  const from = vb.slice(), to = VB[v]; cancelAnimationFrame(anim);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  renderPinsOnly();
+  if (!animate || reduce) { vb = to.slice(); scalePx(); return; }
+  const t0 = performance.now();
+  const step = t => { const p = Math.min(1, (t - t0) / 380), e = 1 - Math.pow(1 - p, 3); vb = from.map((a, i) => a + (to[i] - a) * e); scalePx(); if (p < 1) anim = requestAnimationFrame(step); };
+  anim = requestAnimationFrame(step);
+}
+const renderPinsOnly = () => drawPins(filtered());
+const ro = new ResizeObserver(() => scalePx()); ro.observe(svg);
+
+/* ---------- detail ---------- */
+let current = 0, lastFocus = null;
+// 追加: 出典に食べログの店舗ページがある店だけ、その店の写真一覧（dtlphotolst）の URL を返す。ない店は ''（ボタンを出さない）
+function photoUrl(s) {
+  for (const [, url] of (s.src || [])) {
+    const m = /^https:\/\/(?:ssl\.|s\.)?tabelog\.com\/(?:[a-z]{2}\/)?([a-z]+\/A\d{4}\/A\d{6}\/\d+)\//.exec(url);
+    if (m) return `https://tabelog.com/${m[1]}/dtlphotolst/`;
+  }
+  return '';
+}
+function detailHTML(s) {
+  const L = S.lang; const pills = [];
+  if (s.meal.includes('L')) pills.push(`<span class="pill l">${esc(T[L].meal.L)}</span>`);
+  if (s.meal.includes('D')) pills.push(`<span class="pill d">${esc(T[L].meal.D)}</span>`);
+  pills.push(`<span class="pill g">${esc(T[L].genre[s.g])}</span>`, ...(s.g2 || []).map(g => `<span class="pill g">${esc(T[L].genre[g])}</span>`), `<span class="pill g">${esc(T[L].area[s.area])}</span>`);
+  if (s.ppt) pills.push(`<span class="pill ppt">${esc(tt('ppt'))}</span>`);
+  if (s.chk) pills.push(`<span class="pill chk">${esc(tt('chk'))}</span>`);
+  const tags = [...(s.tags || []), ...(isLate(s) ? ['late'] : [])].map(k => T[L].tag[k]).join(' ・ ');
+  const lo = L === 'ko' ? (s.lok || s.lo) : s.lo;
+  const gm = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(s.q || (s.name + ' ' + s.addr));
+  const tel = s.tel ? `<a href="tel:${s.tel.replace(/-/g,'')}">${esc(s.tel)}</a>` : esc(tt('noTel'));
+  const src = (s.src || []).map(([lab, url]) => `<li><a href="${esc(url)}" target="_blank" rel="noopener">${esc(L === 'ko' ? (SRC_KO[lab] || lab) : lab)}</a></li>`).join('') + (s.ppt ? `<li>${esc(tt('pptSlide', {n: s.ppt}))}</li>` : '');
+  return `
+   <div class="dpills">${pills.join('')}</div>
+   <p class="desc">${esc(L==='ko' ? s.dk : s.dj)}</p>
+   ${(L==='ko' ? s.rk : s.rj) ? `<p class="rec"><b>${esc(tt('rec'))}</b>　${esc(L==='ko' ? s.rk : s.rj)}</p>` : ''}
+   <dl class="info">
+    <dt>${esc(tt('hours'))}</dt><dd><ul class="hrs">${hoursLines(s, L).map(x => `<li>${esc(x)}</li>`).join('')}</ul>${lo ? `<span class="sub">${esc(lo)}</span>` : ''}</dd>
+    <dt>${esc(tt('closed'))}</dt><dd>${esc(closedText(s, L))}</dd>
+    ${budgetText(s) ? `<dt>${esc(tt('budget'))}</dt><dd>${budgetHTML(s)}</dd>` : ''}
+    ${s.pj ? `<dt>${esc(tt('party'))}</dt><dd>${esc(L==='ko' ? s.pk : s.pj)}</dd>` : ''}
+    <dt>${esc(tt('address'))}</dt><dd>${esc(s.addr)} <button type="button" class="reset" id="copyAddr">${esc(tt('copy'))}</button><span class="toast" id="toast" aria-live="polite"></span></dd>
+    <dt>${esc(tt('phone'))}</dt><dd>${tel}</dd>
+    <dt>${esc(tt('access'))}</dt><dd>${esc(distText(s))}</dd>
+    ${tags ? `<dt>${esc(tt('fac'))}</dt><dd>${esc(tags)}</dd>` : ''}
+   </dl>
+   ${(L==='ko' ? s.nk : s.nj) ? `<div class="memo"><b>${esc(tt('memo'))}</b>${esc(L==='ko' ? s.nk : s.nj)}</div>` : ''}
+   <div class="acts">
+    <a class="btn p" href="${esc(gm)}" target="_blank" rel="noopener">${esc(tt('openMap'))}</a>
+    ${photoUrl(s) ? `<a class="btn" href="${esc(photoUrl(s))}" target="_blank" rel="noopener">${esc(tt('photos'))}</a>` : ''}
+    ${s.tel ? `<a class="btn" href="tel:${s.tel.replace(/-/g,'')}">${esc(tt('call'))}</a>` : ''}
+    <button type="button" class="btn" id="dFav" aria-pressed="${favs.has(s.n)}">${esc(favs.has(s.n) ? tt('favOn') : tt('favAdd'))}</button>
+   </div>
+   <div class="src">${esc(tt('sources'))}<ul>${src}</ul></div>`;
+}
+function openDetail(n, push = true) {
+  const s = D.find(x => x.n === n); if (!s) return;
+  if (!$('#drawer').classList.contains('on')) lastFocus = document.activeElement;
+  current = n;
+  $('#dNum').textContent = s.n; $('#dNum').className = 'num m-' + s.meal;
+  $('#dName').textContent = nameOf(s); $('#dSub').textContent = subOf(s);
+  $('#dBody').innerHTML = detailHTML(s); $('#dBody').scrollTop = 0;
+  $('#drawer').classList.add('on'); $('#drawer').setAttribute('aria-hidden', 'false'); $('#drawer').inert = false; $('#scrim').classList.add('on');
+  document.querySelectorAll('.pin.hl').forEach(p => p.classList.remove('hl'));
+  const pn = svg.querySelector(`.pin[data-n="${n}"]`); if (pn) { pn.classList.add('hl'); pn.parentNode.appendChild(pn); }
+  if (push && location.hash !== '#shop-' + n) history.pushState(null, '', '#shop-' + n);
+  setTimeout(() => $('#dClose').focus(), 30);
+}
+function closeDetail(fromRoute = false) {
+  if (!$('#drawer').classList.contains('on')) return;
+  $('#drawer').classList.remove('on'); $('#drawer').setAttribute('aria-hidden', 'true'); $('#drawer').inert = true; $('#scrim').classList.remove('on');
+  svg.querySelectorAll('.pin.hl').forEach(p => p.classList.remove('hl'));
+  if (!fromRoute) history.pushState(null, '', '#' + S.tab);
+  if (lastFocus && document.body.contains(lastFocus)) lastFocus.focus();
+}
+function stepDetail(dir) { const rows = filtered(); const list = rows.length ? rows : D; let i = list.findIndex(s => s.n === current); i = (i + dir + list.length) % list.length; openDetail(list[i].n, false); history.replaceState(null, '', '#shop-' + list[i].n); }
+
+/* ---------- routing ---------- */
+function setTab(tab) {
+  S.tab = tab; document.body.dataset.tab = tab;
+  $('#tabList').toggleAttribute('aria-current', tab === 'list'); if (tab === 'list') $('#tabList').setAttribute('aria-current','page');
+  $('#tabMap').toggleAttribute('aria-current', tab === 'map'); if (tab === 'map') $('#tabMap').setAttribute('aria-current','page');
+  if (tab === 'map') requestAnimationFrame(scalePx);
+}
+function route() {
+  const h = location.hash.slice(1);
+  const m = h.match(/^shop-(\d+)$/);
+  if (m) { openDetail(Number(m[1]), false); return; }
+  closeDetail(true);
+  if (h === 'map' || h === 'list') setTab(h);
+}
+
+/* ---------- render all ---------- */
+function renderAll() { applyStatic(); syncControls(); drawBase(); renderList(); if ($('#drawer').classList.contains('on')) openDetail(current, false); }
+function stats() {
+  $('#stShops').textContent = D.length;
+  $('#stLunch').textContent = D.filter(s => s.meal.includes('L')).length;
+  $('#stDinner').textContent = D.filter(s => s.meal.includes('D')).length;
+  $('#stLate').textContent = D.filter(isLate).length;
+}
+function mosaic() {
+  const c = ['#009CDE','#3F9C35','#888B8D','#ffffff','#009CDE','#00153D','#3F9C35','#63666A'];
+  const on = [0,0,0,0,0,1,0,1,1, 0,0,0,1,0,1,1,1,1, 0,0,1,0,1,1,1,1,1, 0,1,0,1,1,1,1,1,1];
+  $('#mosaic').innerHTML = on.map((v, i) => `<i style="background:${v ? c[(i*5)%c.length] : 'transparent'};opacity:${v ? (0.45 + ((i*7)%5)/10).toFixed(2) : 0}"></i>`).join('');
+}
+const ctrlH = () => document.documentElement.style.setProperty('--ctrl-h', $('#ctrl').offsetHeight + 'px');
+new ResizeObserver(ctrlH).observe($('#ctrl'));
+
+/* ---------- state persistence (hot reload) ---------- */
+function snap() { try { window.claude?.hot?.snapshot(() => ({q:S.q, meal:S.meal, genre:S.genre, area:S.area, open:S.open, fav:S.fav, ppt:S.ppt, nomi:S.nomi, sort:S.sort, view:S.view, tab:S.tab})); } catch (e) {} }
+const update = () => { syncControls(); renderList(); snap(); };
+
+/* ---------- events ---------- */
+$('#langJa').addEventListener('click', () => { S.lang = 'ja'; try { localStorage.setItem('kushiro-map-lang','ja'); } catch (e) {} renderAll(); });
+$('#langKo').addEventListener('click', () => { S.lang = 'ko'; try { localStorage.setItem('kushiro-map-lang','ko'); } catch (e) {} renderAll(); });
+$('#q').addEventListener('input', e => { S.q = e.target.value; renderList(); snap(); });
+$('#mealSeg').addEventListener('click', e => { const b = e.target.closest('button[data-meal]'); if (b) { S.meal = b.dataset.meal; update(); } });
+$('#genreChips').addEventListener('click', e => { const b = e.target.closest('button[data-genre]'); if (b) { S.genre = b.dataset.genre; update(); } });
+$('#areaChips').addEventListener('click', e => { const b = e.target.closest('button[data-area]'); if (b) { S.area = b.dataset.area; update(); } });
+$('#fToggle').addEventListener('click', () => { const o = $('#ctrl').classList.toggle('open'); $('#fToggle').setAttribute('aria-expanded', o); });
+$('#fOpen').addEventListener('click', () => { S.open = !S.open; update(); });
+$('#fFav').addEventListener('click', () => { S.fav = !S.fav; update(); });
+$('#fPpt').addEventListener('click', () => { S.ppt = !S.ppt; update(); });
+$('#fNomi').addEventListener('click', () => { S.nomi = !S.nomi; update(); });
+$('#sort').addEventListener('change', e => { S.sort = e.target.value; update(); });
+$('#reset').addEventListener('click', () => { Object.assign(S, {q:'', meal:'all', genre:'all', area:'all', open:false, fav:false, ppt:false, nomi:false, sort:'num'}); update(); });
+$('#viewSeg').addEventListener('click', e => { const b = e.target.closest('button[data-view]'); if (b && b.dataset.view !== S.view) setView(b.dataset.view); });
+$('#list').addEventListener('click', e => {
+  const f = e.target.closest('[data-fav]'); if (f) { const n = Number(f.dataset.fav); favs.has(n) ? favs.delete(n) : favs.add(n); saveFav(); renderList(); return; }
+  const o = e.target.closest('[data-open]'); if (o) openDetail(Number(o.dataset.open));
+});
+$('#list').addEventListener('mouseover', e => { const c = e.target.closest('.card'); svg.querySelectorAll('.pin.hl').forEach(p => p.classList.remove('hl')); if (c) { const pn = svg.querySelector(`.pin[data-n="${c.dataset.n}"]`); if (pn) { pn.classList.add('hl'); pn.parentNode.appendChild(pn); } } });
+$('#list').addEventListener('mouseleave', () => svg.querySelectorAll('.pin.hl').forEach(p => p.classList.remove('hl')));
+svg.addEventListener('click', e => { const p = e.target.closest('.pin'); if (p) { openDetail(Number(p.dataset.n)); return; } if (e.target.closest('.cluster')) { setView('center'); return; } if (e.target.closest('#zonePath') && S.view === 'center') setView('zoom'); });
+svg.addEventListener('keydown', e => { const p = e.target.closest('.pin'); if (p && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openDetail(Number(p.dataset.n)); } });
+svg.addEventListener('mouseover', e => { const p = e.target.closest('.pin'); document.querySelectorAll('.card.hl').forEach(c => c.classList.remove('hl')); if (p) document.querySelector(`.card[data-n="${p.dataset.n}"]`)?.classList.add('hl'); });
+$('#dClose').addEventListener('click', () => closeDetail());
+$('#scrim').addEventListener('click', () => closeDetail());
+$('#dPrev').addEventListener('click', () => stepDetail(-1));
+$('#dNext').addEventListener('click', () => stepDetail(1));
+$('#dBody').addEventListener('click', async e => {
+  if (e.target.closest('#dFav')) { favs.has(current) ? favs.delete(current) : favs.add(current); saveFav(); openDetail(current, false); renderList(); return; }
+  if (e.target.closest('#copyAddr')) { const s = D.find(x => x.n === current); try { await navigator.clipboard.writeText(s.addr); $('#toast').textContent = tt('copied'); } catch (err) { $('#toast').textContent = s.addr; } }
+});
+document.addEventListener('keydown', e => {
+  if (!$('#drawer').classList.contains('on')) return;
+  if (e.key === 'Escape') closeDetail();
+  if (e.key === 'ArrowLeft' && !e.target.closest('input,select')) stepDetail(-1);
+  if (e.key === 'ArrowRight' && !e.target.closest('input,select')) stepDetail(1);
+  if (e.key === 'Tab') { const f = [...$('#drawer').querySelectorAll('a[href],button:not([disabled])')]; if (!f.length) return; const a = f[0], z = f[f.length-1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
+});
+window.addEventListener('hashchange', route);
+setInterval(() => { if (!document.hidden && !$('#list').contains(document.activeElement)) renderList(); }, 60000);
+addEventListener('claude:export', e => {
+  const L = T.ja;
+  e.detail.setRows('#list', D.map(s => ({'No.': String(s.n), '店名': s.name, '한국어': s.ko, 'ジャンル': s.gj, 'エリア': L.area[s.area], 'ランチ/ディナー': L.meal[s.meal],
+    '営業時間': hoursLines(s, 'ja').join(' / ') + (s.lo ? ' ' + s.lo : ''), '定休日': closedText(s, 'ja'), '予算': [s.bl ? '昼 ' + s.bl : '', s.bd ? '夜 ' + s.bd : ''].filter(Boolean).join(' / '),
+    '宴会・コース': s.pj || '', '飲み放題': (s.tags || []).includes('nomi') ? 'あり' : '', '住所': s.addr, '電話': s.tel || '', 'おすすめ': s.rj, 'メモ': s.nj, '社内PPT': s.ppt ? 'スライド' + s.ppt : '', '出典': (s.src || []).map(x => x[0] + ' ' + x[1]).join(' / ')})));
+});
+
+/* ---------- boot ---------- */
+function start(saved) {
+  let lang = 'ja'; try { lang = localStorage.getItem('kushiro-map-lang') || (navigator.language || '').startsWith('ko') && 'ko' || 'ja'; } catch (e) {}
+  S.lang = lang === 'ko' ? 'ko' : 'ja';
+  if (saved && typeof saved === 'object') for (const k of ['q','meal','genre','area','open','fav','ppt','nomi','sort','view','tab']) if (k in saved) S[k] = saved[k];
+  vb = (VB[S.view] || VB.center).slice();
+  stats(); mosaic(); renderAll(); setTab(S.tab === 'map' ? 'map' : 'list'); ctrlH(); route(); snap();
+}
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
